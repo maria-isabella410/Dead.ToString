@@ -127,30 +127,30 @@ public class Mapa
     private void AdicionarItens()
     {
         //floresta
-        floresta.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
+        floresta.AdicionarItem(ItensDoJogo.CriaMunicaoPistola());
 
         if (Chance(35))
         {
-            floresta.AdicionarItens(ItensDoJogo.CriaAgua());
+            floresta.AdicionarItem(ItensDoJogo.CriaAgua());
         }
         if (Chance(25))
         {
-            floresta.AdicionarItens(ItensDoJogo.CriaBandagem());
+            floresta.AdicionarItem(ItensDoJogo.CriaBandagem());
         }
         
 
         //rua principal
-        ruaPrincipal.AdicionarItens(ItensDoJogo.CriaAgua());
-        ruaPrincipal.AdicionarItens(ItensDoJogo.CriaBandagem());
-        ruaPrincipal.AdicionarItens(ItensDoJogo.CriaFaca());
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaAgua());
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaBandagem());
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaFaca());
 
         if (Chance(50))
         {
-            ruaPrincipal.AdicionarItens(ItensDoJogo.CriaComidaEnlatada());
+            ruaPrincipal.AdicionarItem(ItensDoJogo.CriaComidaEnlatada());
         }
         if (Chance(30))
         {
-            ruaPrincipal.AdicionarItens(ItensDoJogo.CriaMunicaoPistola());
+            ruaPrincipal.AdicionarItem(ItensDoJogo.CriaMunicaoPistola());
         }
     }
     private void AdicionarNpcs()
@@ -206,7 +206,7 @@ public class Mapa
     }
     public void AdicionarLootNoLocal(Item item, Local local)
     {
-        local.AdicionarItens(item);
+        local.AdicionarItem(item);
     }
     public void AdicionarLootNaSala(Item item, Sala sala)
     {

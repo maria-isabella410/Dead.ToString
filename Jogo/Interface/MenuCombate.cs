@@ -6,9 +6,11 @@ namespace rpgMenuCombate;
 public enum OpcoesCombate
 {
     Atacar = 1,
-    AbrirInventario = 2,
-    EquiparArma = 3,
-    Recarregar = 4,
+    Defender = 2,
+    Mirar = 3,
+    AbrirInventario = 4,
+    EquiparArma = 5,
+    Recarregar = 6,
 }
 public class MenuCombate
 {
@@ -24,15 +26,17 @@ public class MenuCombate
     {
         Console.WriteLine("O que quer fazer? (0 para Fugir)\n");
         Console.WriteLine("[1] Atacar");
-        Console.WriteLine("[2] Abrir inventário");
+        Console.WriteLine("[2] Defender");
+        Console.WriteLine("[3] Mirar");                
+        Console.WriteLine("[4] Abrir inventário");
         if(_jogador.ArmaEquipada != null)
         {
-            Console.WriteLine("[3] Equipar outra arma");
-            Console.WriteLine("[4] Recarregar");            
+            Console.WriteLine("[5] Equipar outra arma");
+            Console.WriteLine("[6] Recarregar");            
         }
         else
         {
-            Console.WriteLine("[3] Equipar arma");
+            Console.WriteLine("[5] Equipar arma");
         }
         Console.WriteLine("[0] Tentar fugir");
     }
@@ -42,11 +46,11 @@ public class MenuCombate
 
         if(_jogador.ArmaEquipada != null)
         {
-            opcao = _validacaoInput.OpcaoValidada(4);
+            opcao = _validacaoInput.OpcaoValidada(6);
         }
         else
         {
-            opcao = _validacaoInput.OpcaoValidada(3);
+            opcao = _validacaoInput.OpcaoValidada(5);
         }
 
         return (OpcoesCombate)opcao;

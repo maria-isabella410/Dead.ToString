@@ -3,11 +3,11 @@ using rpgJogador;
 using rpgSerVivo;
 using rpgZombie;
 using rpgInteracaoInventario;
-using rpgValidacaoInput;
 using rpgTipoZombie;
 using rpgItem;
 using rpgMapa;
 using rpgMenuCombate;
+using rpgAcaoZombie;
 
 namespace rpgCombate;
 
@@ -17,9 +17,10 @@ public class Combate
     private readonly Zombie _zombie;
     private readonly Random _random;
     private readonly Mapa _mapa;
-    private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private InteracaoInventario interacaoInventario = null!;
     private MenuCombate menuCombate = null!;
+    private bool _defendendo = false;
+    private bool _mirando = false;
 
     public Combate(Jogador jogador, Zombie zombie, Random random, Mapa mapa)
     {
@@ -29,7 +30,9 @@ public class Combate
         this._mapa = mapa;
     }
     public bool IniciarCombate(bool emboscada = false)
-    {
+    {  
+        AcaoZombie intencao = AcaoZombie.Atacar;
+
         this.menuCombate = new MenuCombate(_jogador);
 
         this.interacaoInventario = new InteracaoInventario(_jogador);
@@ -38,7 +41,7 @@ public class Combate
         {
             Console.WriteLine("Você não percebeu a tempo — o zombie partiu para cima primeiro!\n");
 
-            TurnoZombie(_zombie);
+            TurnoZombie(_zombie, _defendendo, intencao);
         }
 
         while(_jogador.EstaVivo() && _zombie.EstaVivo())
@@ -50,6 +53,11 @@ public class Combate
                 Console.WriteLine("\nVocê fugiu do combate!\n");
                 return true;
             }
+
+            intencao = _zombie.DecidirAcao(_random, intencao);
+
+            if (intencao == AcaoZombie.Carregar) Console.WriteLine("O zombie ergue os braços, mas ainda não vai atacar.");
+            else if (intencao == AcaoZombie.GolpePesado) Console.WriteLine("O zombie vai desferir um golpe esmagador nesse turno!");
 
             Thread.Sleep(300);
 
@@ -84,7 +92,7 @@ public class Combate
                 return true;
             }
 
-            TurnoZombie(_zombie);
+            TurnoZombie(_zombie, _defendendo, intencao);
         }
 
         return false;
@@ -149,15 +157,27 @@ public class Combate
                         break;
                     }
 
-                    if (_jogador.ArmaEquipada.PodeRecarregar()) _jogador.ArmaEquipada.GastarMunicao();              
+                    if (_jogador.ArmaEquipada.PodeRecarregar()) _jogador.ArmaEquipada.GastarMunicao();
+
+                    int chanceEsquiva = Math.Clamp(_zombie.Agilidade - 10, 0, 40);
+
+                    //terminar dps a questao da chance de esquiva e a questao da mira
 
                     int danoCausado = CalcularDano(_jogador.ArmaEquipada, _jogador, _zombie);
 
                     _zombie.TomarDano(danoCausado);
 
                     Console.WriteLine(_jogador.ArmaEquipada.ObterDescAtaque(_random) + $", causando {danoCausado} de dano!\n");
-                    
+
                     acaoValida = true;
+
+                    break;
+                case OpcoesCombate.Defender:
+                    _defendendo = true;
+
+                    break;
+                case OpcoesCombate.Mirar:
+                    _mirando = true;
 
                     break;
                 case OpcoesCombate.EquiparArma:
@@ -198,11 +218,15 @@ public class Combate
 
         return false;
     }
-    private void TurnoZombie(Zombie zombie)
+    private void TurnoZombie(Zombie zombie, bool jogadordefendendo, AcaoZombie intencao)
     {
-        int danoTomado = 0;
+        if (intencao == AcaoZombie.Carregar) return;
 
-        danoTomado = CalcularDano(null, _zombie, _jogador);
+        int danoTomado = CalcularDano(null, _zombie, _jogador);
+
+        if (intencao == AcaoZombie.GolpePesado) danoTomado *= 2;
+
+        if (jogadordefendendo) danoTomado = danoTomado / 2;
 
         _jogador.TomarDano(danoTomado);
 

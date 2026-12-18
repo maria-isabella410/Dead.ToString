@@ -1,3 +1,4 @@
+using rpgAcaoZombie;
 using rpgItem;
 using rpgItensDoJogo;
 using rpgSerVivo;
@@ -36,5 +37,22 @@ public class Zombie : SerVivo
     {
         if (DescricoesAtaque.Count == 0) return "O zombie te ataca";
         return DescricoesAtaque[random.Next(DescricoesAtaque.Count)];
+    }
+
+    public AcaoZombie DecidirAcao(Random random, AcaoZombie acaoAnterior)
+    {
+        if(acaoAnterior == AcaoZombie.Carregar) return AcaoZombie.GolpePesado;
+
+        int sorteio = random.Next(100);
+
+        switch (ClasseZombie)
+        {
+            case TipoZombie.Tank:
+                return sorteio < 30 ? AcaoZombie.Carregar : AcaoZombie.Atacar;
+            case TipoZombie.Jumper:
+                return sorteio < 20 ? AcaoZombie.GolpePesado : AcaoZombie.Atacar;
+            default:
+                return AcaoZombie.Atacar;
+        }
     }
 }

@@ -86,6 +86,15 @@ classDiagram
 
 ---
 
+## 🎮 Próximos passos para o desenvolvimento
+
+- Combate com mais escolhas (defender, comportamentos dos zombies, status).
+- Introduzir interface e/ou polimorfismo.
+- Carregar o conteúdo (salas, itens, NPCs) de arquivos JSON em vez de código.
+- Expandir a história do universo onde o jogo se passa.
+
+---
+
 ## ▶️ Como executar
 
 **Requisitos:** [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) em Windows, Linux ou macOS.

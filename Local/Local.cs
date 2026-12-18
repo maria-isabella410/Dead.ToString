@@ -45,7 +45,7 @@ public class Local
     {
         this.PortaAberta = true;
     }
-    public void AdicionarItens(Item item)
+    public void AdicionarItem(Item item)
     {
         Itens.Add(item);
     }
