@@ -138,7 +138,6 @@ public class Mapa
             floresta.AdicionarItem(ItensDoJogo.CriaBandagem());
         }
         
-
         //rua principal
         ruaPrincipal.AdicionarItem(ItensDoJogo.CriaAgua());
         ruaPrincipal.AdicionarItem(ItensDoJogo.CriaBandagem());

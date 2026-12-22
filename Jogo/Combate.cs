@@ -279,28 +279,28 @@ public class Combate
 
         int ataques = intencao == AcaoZombie.AtaqueDuplo ? 2 : 1;
 
+        int? golpeDefendido = jogadordefendendo ? _random.Next(ataques) : null;
+
+        if (jogadordefendendo)
+        {
+            if(ataques == 1) Console.WriteLine("Você consegue defender parte do golpe!\n");
+            else Console.WriteLine("Você consegue defender apenas um dos golpes!\n");
+        }
+
         for(int i = 0; i < ataques && _jogador.EstaVivo(); i++)
         {
-            int danoTomado = CalcularDano(null, _zombie, _jogador);
+            int danoTomado = CalcularDano(null, zombie, _jogador);
 
-            if (intencao == AcaoZombie.GolpePesado) danoTomado *= 2;
-
-            if (intencao == AcaoZombie.GolpePesado) Console.WriteLine("O golpe esmagador do zombie acerta em cheio!\n");
-
-            if (jogadordefendendo)
+            if (intencao == AcaoZombie.GolpePesado)
             {
-                if(ataques == 1)
-                {
-                    danoTomado = Math.Max(1, (int)(danoTomado * MultiplicadorDefesa(intencao)));
+                danoTomado *= 2;
 
-                    Console.WriteLine("Você consegue bloquear parte do golpe!\n");                    
-                }
-                else
-                {
-                    Console.WriteLine("Você consegue bloquear apenas um dos golpes!\n");
+                Console.WriteLine("O golpe esmagador do zombie acerta em cheio!\n");
+            }
 
-                    _defendendo = false;
-                }
+            if(i == golpeDefendido)
+            {
+                danoTomado = Math.Max(1, (int)(danoTomado * MultiplicadorDefesa(intencao)));
             }
 
             _jogador.TomarDano(danoTomado);
