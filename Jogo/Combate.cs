@@ -21,6 +21,8 @@ public class Combate
     private MenuCombate menuCombate = null!;
     private bool _defendendo = false;
     private bool _mirando = false;
+    private AcaoZombie _intencao = AcaoZombie.Atacar;
+    private bool _fase2Anunciada = false;
 
     public Combate(Jogador jogador, Zombie zombie, Random random, Mapa mapa)
     {
@@ -30,9 +32,7 @@ public class Combate
         this._mapa = mapa;
     }
     public bool IniciarCombate(bool emboscada = false)
-    {  
-        AcaoZombie intencao = AcaoZombie.Atacar;
-
+    {
         this.menuCombate = new MenuCombate(_jogador);
 
         this.interacaoInventario = new InteracaoInventario(_jogador);
@@ -41,23 +41,27 @@ public class Combate
         {
             Console.WriteLine("Você não percebeu a tempo — o zombie partiu para cima primeiro!\n");
 
-            TurnoZombie(_zombie, _defendendo, intencao);
+            TurnoZombie(_zombie, _defendendo, _intencao);
         }
 
         while(_jogador.EstaVivo() && _zombie.EstaVivo())
         {
+            if(!_fase2Anunciada && _zombie.ClasseZombie == TipoZombie.Final && _zombie.Vida <= _zombie.VidaMaxima / 2)
+            {
+                _fase2Anunciada = true;
+
+                Console.WriteLine("O zombie solta um rugido ensurdecedor! As veias pulsam mais forte, ele está furioso!\n");
+            }
+
+            _intencao = _zombie.DecidirAcao(_random, _intencao);
+
             bool fugiu = TurnoJogador();
 
             if(fugiu)
             {
-                Console.WriteLine("\nVocê fugiu do combate!\n");
+                Console.WriteLine("Você fugiu do combate!\n");
                 return true;
-            }
-
-            intencao = _zombie.DecidirAcao(_random, intencao);
-
-            if (intencao == AcaoZombie.Carregar) Console.WriteLine("O zombie ergue os braços, mas ainda não vai atacar.");
-            else if (intencao == AcaoZombie.GolpePesado) Console.WriteLine("O zombie vai desferir um golpe esmagador nesse turno!");
+            }            
 
             Thread.Sleep(300);
 
@@ -67,11 +71,16 @@ public class Combate
                 {
                     _jogador.MarcarBossDerrotado();
                     
-                    Console.WriteLine("Você matou o Zombie Final!");
+                    Console.WriteLine("[ Você matou o Zombie Final! ]\n");
+                    Console.WriteLine(@"
+                    .
+                    .
+                    .
+                    ");
 
                     return true;                
                 }
-                Console.WriteLine("Você matou o zombie!\n");
+                Console.WriteLine("[ Você matou o zombie! ]\n");
 
                 Item? loot = _zombie.GerarLoot(_random);
 
@@ -92,7 +101,9 @@ public class Combate
                 return true;
             }
 
-            TurnoZombie(_zombie, _defendendo, intencao);
+            TurnoZombie(_zombie, _defendendo, _intencao);
+
+            _defendendo = false;
         }
 
         return false;
@@ -101,6 +112,7 @@ public class Combate
     private void StatusGeral()
     {
         Console.WriteLine("= = = = = = = = = = = = = = = = =\n");
+        Console.WriteLine($"[ {_zombie.Tipo} ]\n");
         Console.WriteLine($"Jogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP");
         Console.WriteLine($"Zombie: [{_zombie.Vida} / {_zombie.VidaMaxima}] HP");
         if(_jogador.ArmaEquipada != null)
@@ -112,6 +124,11 @@ public class Combate
                 Console.WriteLine($"Munição: [{_jogador.ArmaEquipada.Municao} / {_jogador.ArmaEquipada.CapacidadeMunicao}]");    
             }
         }
+
+        if (_intencao == AcaoZombie.Carregar) Console.WriteLine("\n[!] O zombie ergue os braços, mas ainda não vai atacar.");
+        else if (_intencao == AcaoZombie.GolpePesado) Console.WriteLine("\n[!] O zombie vai desferir um golpe esmagador no próximo turno!");
+        else if (_intencao == AcaoZombie.AtaqueDuplo) Console.WriteLine("\n[!] O zombie vai atacar duas vezes seguidas neste turno!");
+
         Console.WriteLine("\n= = = = = = = = = = = = = = = = =\n");
         
     }
@@ -159,11 +176,27 @@ public class Combate
 
                     if (_jogador.ArmaEquipada.PodeRecarregar()) _jogador.ArmaEquipada.GastarMunicao();
 
-                    int chanceEsquiva = Math.Clamp(_zombie.Agilidade - 10, 0, 40);
+                    int chanceEsquivaZombie = Math.Clamp(_zombie.Agilidade - 10, 0, 40);
 
-                    //terminar dps a questao da chance de esquiva e a questao da mira
+                    bool zombieEsquivou = !_mirando && _random.Next(100) < chanceEsquivaZombie;
+
+                    if (zombieEsquivou)
+                    {
+                        Console.WriteLine("O zombie se joga para o lado e desvia do seu ataque!\n");
+
+                        acaoValida = true;
+
+                        break;
+                    }
 
                     int danoCausado = CalcularDano(_jogador.ArmaEquipada, _jogador, _zombie);
+
+                    if (_mirando)
+                    {
+                        danoCausado = Math.Min(danoCausado * 2, _zombie.Vida);
+
+                        _mirando = false;
+                    }
 
                     _zombie.TomarDano(danoCausado);
 
@@ -175,9 +208,31 @@ public class Combate
                 case OpcoesCombate.Defender:
                     _defendendo = true;
 
+                    Console.WriteLine("Você posiciona os braços em sua frente para se preparar para o impacto do próximo ataque.\n");
+
+                    acaoValida = true;
+
                     break;
                 case OpcoesCombate.Mirar:
+                    if(_jogador.ArmaEquipada == null)
+                    {
+                        Console.WriteLine("Você está sem armas equipadas!\n");
+
+                        break;
+                    }
+
+                    if (_mirando)
+                    {
+                        Console.WriteLine("Você já está mirando!\n");
+
+                        break;
+                    }
+
                     _mirando = true;
+
+                    Console.WriteLine("Você respira fundo e mira com calma. Seu próximo ataque não vai falhar.\n");
+
+                    acaoValida = true;
 
                     break;
                 case OpcoesCombate.EquiparArma:
@@ -222,15 +277,41 @@ public class Combate
     {
         if (intencao == AcaoZombie.Carregar) return;
 
-        int danoTomado = CalcularDano(null, _zombie, _jogador);
+        int ataques = intencao == AcaoZombie.AtaqueDuplo ? 2 : 1;
 
-        if (intencao == AcaoZombie.GolpePesado) danoTomado *= 2;
+        for(int i = 0; i < ataques && _jogador.EstaVivo(); i++)
+        {
+            int danoTomado = CalcularDano(null, _zombie, _jogador);
 
-        if (jogadordefendendo) danoTomado = danoTomado / 2;
+            if (intencao == AcaoZombie.GolpePesado) danoTomado *= 2;
 
-        _jogador.TomarDano(danoTomado);
+            if (intencao == AcaoZombie.GolpePesado) Console.WriteLine("O golpe esmagador do zombie acerta em cheio!\n");
 
-        Console.WriteLine(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!\n");
+            if (jogadordefendendo)
+            {
+                if(ataques == 1)
+                {
+                    danoTomado = Math.Max(1, (int)(danoTomado * MultiplicadorDefesa(intencao)));
+
+                    Console.WriteLine("Você consegue bloquear parte do golpe!\n");                    
+                }
+                else
+                {
+                    Console.WriteLine("Você consegue bloquear apenas um dos golpes!\n");
+
+                    _defendendo = false;
+                }
+            }
+
+            _jogador.TomarDano(danoTomado);
+
+            Console.WriteLine(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!\n");
+        }
+    }
+    
+    private double MultiplicadorDefesa(AcaoZombie intencao)
+    {
+        return intencao == AcaoZombie.Atacar ? 0.5 : 0.25;
     }
     private int CalcularDano(Arma? arma, SerVivo atacante, SerVivo defensor)
     {
@@ -245,6 +326,7 @@ public class Combate
 
         //variabilidade de dano para nao ficar estatico
         danoBase += _random.Next(-3, 5);
+
         danoBase = Math.Max(1, danoBase);
 
         double reducaoPercentual = Math.Min(0.50, defensor.Defesa * 0.02);

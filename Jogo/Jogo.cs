@@ -5,6 +5,7 @@ using rpgMapa;
 using rpgMenuPrincipal;
 using rpgNavegacao;
 using rpgStatusDisplay;
+using rpgStatusFinal;
 
 namespace rpgJogo;
 
@@ -19,6 +20,7 @@ public class Jogo
     private InteracaoInventario interacaoInventario = null!;
     private StatusDisplay statusDisplay = null!;
     private Navegacao navegacao = null!;
+    private StatusFinal statusFinal = null!;
     public void Iniciar()
     {
         emExecucao = true;
@@ -58,12 +60,15 @@ public class Jogo
             Console.WriteLine("\nNome inválido! Utilize apenas letras (sem números ou símbolos). Tente novamente.\n");
         }
 
-        Jogador = new Jogador(70, 70, 15, 10, 25, null, nomeJogador, Mapa.ruaPrincipal, null);
+        // Jogador = new Jogador(70, 70, 15, 10, 25, null, nomeJogador, Mapa.ruaPrincipal, null);
+
+        Jogador = new Jogador(100, 100, 15, 10, 25, null, nomeJogador, Mapa.ruaPrincipal, null);        
 
         menuPrincipal = new MenuPrincipal(Jogador, Mapa);
         interacaoInventario = new InteracaoInventario(Jogador);
         statusDisplay = new StatusDisplay(Jogador);
         navegacao = new Navegacao(Jogador, random);
+        statusFinal = new StatusFinal(Jogador);
         exploracao = new Exploracao(Jogador, random, Mapa);
 
         navegacao.DefinirExploracao(exploracao);
@@ -109,6 +114,8 @@ public class Jogo
                 break;
 
                 case OpcoesMenu.EncerrarJogo:
+                    Jogador.MarcarEncerrouPeloMenu();
+
                     emExecucao = false;
                 break;         
             }
@@ -142,13 +149,21 @@ public class Jogo
         }
         else if(Jogador.MatouBoss && Jogador.TomouAntidoto)
         {
-            Console.WriteLine("\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n\nVocê foi bem! Obrigada por jogar << Dead.Tostring() >>!!\n");
+            Console.WriteLine("\n- - - - - - - - - - - - - - - - - - - - - - - - - -");
+            Console.WriteLine($"\nEntão você chegou até o final, {Jogador.Nome}!\n\nParabéns! Você concluiu o jogo pelo final bom.\n\nVocê conseguiu a cura e tem uma nova expectativa de vida.\n\nAos poucos, conforme o mundo vai se ajeitando, você estará presente para testemunhar a humanidade se reerguer.\n");
+            Console.WriteLine("- - - - - - - - - - - - - - - - - - - - - - - - - -\n");            
         }
         else if(Jogador.MatouBoss && !Jogador.TomouAntidoto)
         {
-            Console.WriteLine("\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n\nObrigada por jogar << Dead.Tostring() >>!!\n");
+            Console.WriteLine("\n- - - - - - - - - - - - - - - - - - - - - - - - - -");
+            Console.WriteLine($"\nEntão você chegou até o final, {Jogador.Nome}!\n\nVocê conseguiu derrotar o chefão... mas será que foi o suficiente?\n\nSem uma cura, não há esperança de dias melhores.\n\nEspero que você sobreviva ao menos mais alguns dias.\n\nÉ como dizem, certo? Um dia após o outro...\n");
+            Console.WriteLine("- - - - - - - - - - - - - - - - - - - - - - - - - -\n");
         }
 
-        Console.WriteLine("Jogo finalizado...\n");
+        Console.WriteLine("— Status Final —\n");
+        
+        statusFinal.MostrarStatus();
+
+        Console.WriteLine("\n[ Obrigada por jogar Dead.ToString!! ]\n\n[ Jogo finalizado... ]\n");
     }
 }

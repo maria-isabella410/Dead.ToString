@@ -23,6 +23,6 @@ public class ZombiesDoJogo
     }
     public static Zombie CriaZombieFinal()
     {
-        return new Zombie(120, 120, 18, 17, 25, "Você vê um ser assustador. Alto, com braços deformados e veias que pulsam sob a pele. O som que sai de sua garganta é agoniante. Você sente que esse é o último inimigo que você deve derrubar.\n", TipoZombie.Final, "Zombie Mutante", ["Com um grito agoniante, o zombie chicoteia o ar com o braço deformado e acerta você em cheio", "O zombie golpeia o chão e projeta o corpo contra você com uma velocidade assustadora", "Com uma força descomunal, o zombie acerta um golpe cruzado que quase te tira do chão", "O zombie desfere uma sequência violenta de golpes com os braços deformados", "O zombie acerta um ataque devastador que abala todo o seu corpo"]);
+        return new Zombie(10, 10, 18, 17, 25, "Você vê um ser assustador. Alto, com braços deformados e veias que pulsam sob a pele. O som que sai de sua garganta é agoniante. Você sente que esse é o último inimigo que você deve derrubar.\n", TipoZombie.Final, "Zombie Mutante", ["Com um grito agoniante, o zombie chicoteia o ar com o braço deformado e acerta você em cheio", "O zombie golpeia o chão e projeta o corpo contra você com uma velocidade assustadora", "Com uma força descomunal, o zombie acerta um golpe cruzado que quase te tira do chão", "O zombie desfere uma sequência violenta de golpes com os braços deformados", "O zombie acerta um ataque devastador que abala todo o seu corpo"]);
     }    
 }

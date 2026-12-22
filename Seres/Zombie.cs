@@ -39,6 +39,20 @@ public class Zombie : SerVivo
         return DescricoesAtaque[random.Next(DescricoesAtaque.Count)];
     }
 
+    private AcaoZombie DecidirAcaoDoChefe(int sorteio)
+    {
+        //a fase 2 so sera ativada quando a vida estiver abaixo de 50%
+        bool fase2 = Vida <= VidaMaxima / 2;
+
+        if(!fase2) return sorteio < 25 ? AcaoZombie.Carregar : AcaoZombie.Atacar;
+
+        if(sorteio < 30) return AcaoZombie.Carregar;
+
+        if(sorteio < 55) return AcaoZombie.AtaqueDuplo;
+
+        return AcaoZombie.Atacar;
+    }
+
     public AcaoZombie DecidirAcao(Random random, AcaoZombie acaoAnterior)
     {
         if(acaoAnterior == AcaoZombie.Carregar) return AcaoZombie.GolpePesado;
@@ -51,6 +65,8 @@ public class Zombie : SerVivo
                 return sorteio < 30 ? AcaoZombie.Carregar : AcaoZombie.Atacar;
             case TipoZombie.Jumper:
                 return sorteio < 20 ? AcaoZombie.GolpePesado : AcaoZombie.Atacar;
+            case TipoZombie.Final:
+                return DecidirAcaoDoChefe(sorteio);
             default:
                 return AcaoZombie.Atacar;
         }

@@ -3,5 +3,6 @@ namespace rpgAcaoZombie;
 public enum AcaoZombie{
     Carregar,
     GolpePesado,
-    Atacar
+    Atacar,
+    AtaqueDuplo
 }

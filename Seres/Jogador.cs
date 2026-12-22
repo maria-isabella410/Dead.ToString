@@ -21,6 +21,7 @@ public class Jogador : Pessoa
     public bool MaryEncontrada {get; private set;} = false;
     public bool TomouAntidoto {get; private set;} = false;
     public bool MatouBoss {get; private set;} = false;
+    public bool EncerrouPeloMenu { get; private set; } = false;
     public Missao? MissaoAtual {get; set;}
     public Local LocalAtual {get; set;}
     public List<Npc> NpcsConhecidos = new List<Npc>();
@@ -81,6 +82,10 @@ public class Jogador : Pessoa
     public void MarcarBossDerrotado()
     {
         this.MatouBoss = true;
+    }
+    public void MarcarEncerrouPeloMenu()
+    {
+        this.EncerrouPeloMenu = true;
     }
     public void TomarAntidoto()
     {

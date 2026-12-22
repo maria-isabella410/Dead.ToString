@@ -48,7 +48,7 @@ public class Mapa
     private void CriaLocais()
     {
      //locais
-        ruaPrincipal = new Local("Rua principal", "A rua que conecta os principais pontos da cidade.", null);
+        ruaPrincipal = new Local("Rua principal", "A rua que conecta os principais pontos da cidade", null);
         mercado = new Local("Mercado", "Um mercado todo bagunçado, aparentemente foi para onde muitas pessoas vieram no início do surto. Talvez você encontre coisas úteis aqui", null);
         igreja = new Local("Igreja", "Uma igreja local, mas está toda ensanguentada e com as janelas quebradas. Deve ter sido um abrigo no início do surto", null);
         casaAbandonada = new Local("Casa Abandonada", "Uma casa velha e quebrada, mas nas situações atuais, pode ser um bom abrigo. Ou não", null);
@@ -144,6 +144,12 @@ public class Mapa
         ruaPrincipal.AdicionarItem(ItensDoJogo.CriaBandagem());
         ruaPrincipal.AdicionarItem(ItensDoJogo.CriaFaca());
 
+        //PARA TESTES:
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaShotgun());
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaColete());
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaPistola());
+        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaAntidoto());
+
         if (Chance(50))
         {
             ruaPrincipal.AdicionarItem(ItensDoJogo.CriaComidaEnlatada());
@@ -160,7 +166,10 @@ public class Mapa
     private void AdicionarZombies()
     {
         //rua principal
-        ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
+        // ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
+
+        //PARA TESTES:
+        ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieFinal());        
 
         //floresta
         floresta.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
