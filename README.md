@@ -13,7 +13,7 @@ O projeto foi criado para **praticar Programação Orientada a Objetos e C#** do
 2. No menu principal, use os **números** para escolher uma ação (`[1] Explorar`, `[3] Abrir inventário`...).
 3. Para se mover entre locais, use as direções: **N**orte, **L**este, **O**este, **S**ul e **V** para voltar.
 4. Dentro de locais com salas, explore cada sala procurando itens, zombies e sobreviventes.
-5. Combate é por turnos: ataque, recarregue, use itens do inventário ou tente fugir.
+5. Combate é por turnos: ataque, mire para preparar um disparo, defenda-se dos ataques inimigos, recarregue, use itens do inventário ou tente fugir.
 
 > 💡 Recursos são escassos. Nem toda luta vale a pena, e algumas portas só abrem com a chave certa.
 
@@ -24,12 +24,15 @@ O projeto foi criado para **praticar Programação Orientada a Objetos e C#** do
 ## ✨ Funcionalidades
 
 - **Mapa com 11 locais e 30 salas**, com portas trancadas, chaves e um mapa que revela os destinos.
-- **Combate por turnos** com cálculo de dano e defesa, fuga baseada em agilidade, **emboscadas** e **loot** deixado pelos zombies.
-- **5 tipos de zombies**, incluindo o chefe final, cada um com atributos e descrições de ataque próprios.
-- **Inventário com capacidade limitada**, armas com munição e recarga, consumíveis, equipamentos (mochila, colete) e itens de missão.
-- **6 sobreviventes** com diálogos ramificados e **5 missões** com recompensas.
+- **Combate por turnos** com cálculo de dano, defesa parcial, mira, fuga baseada em agilidade, emboscadas e loot deixado pelos zombies.
+- **Inimigos com diferentes comportamentos**, incluindo ataques pesados, ataques duplos e preparação de golpes.
+- **Chefe final com duas fases**, que altera seu comportamento durante o combate.
+- **5 tipos de zombies**, cada um com atributos, descrições e comportamentos próprios.
+- **Inventário com capacidade limitada**, armas com munição e recarga, consumíveis, equipamentos (mochila e colete) e itens de missão.
+- **6 sobreviventes humanos** com diálogos ramificados e **5 missões** com recompensas.
 - **Diário lido dentro do jogo**, que revela parte da história.
-- **2 finais** e uma tela de game over, dependendo das suas escolhas.
+- **2 finais principais (bom e ruim)** e um encerramento indefinido caso o jogador decida abandonar a partida pelo menu principal.
+- **Tela de status final**, com informações sobre a jornada, vida restante, missões concluídas e resultado da partida.
 
 ---
 
