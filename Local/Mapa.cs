@@ -144,12 +144,6 @@ public class Mapa
         ruaPrincipal.AdicionarItem(ItensDoJogo.CriaBandagem());
         ruaPrincipal.AdicionarItem(ItensDoJogo.CriaFaca());
 
-        //PARA TESTES:
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaShotgun());
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaColete());
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaPistola());
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaAntidoto());
-
         if (Chance(50))
         {
             ruaPrincipal.AdicionarItem(ItensDoJogo.CriaComidaEnlatada());
@@ -166,10 +160,7 @@ public class Mapa
     private void AdicionarZombies()
     {
         //rua principal
-        // ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
-
-        //PARA TESTES:
-        ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieFinal());        
+        ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
 
         //floresta
         floresta.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
