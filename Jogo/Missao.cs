@@ -5,11 +5,11 @@ namespace rpgMissao;
 
 public enum IdMissao
 {
-    Policial,
-    Enfermeira,
-    Cientista,
-    Padre,
-    Professora   
+    MissaoPolicial,
+    MissaoEnfermeira,
+    MissaoCientista,
+    MissaoPadre,
+    MissaoProfessora   
 }
 public class Missao
 {
@@ -35,9 +35,9 @@ public class Missao
 
         if (missao == null) return false;
 
-        if (missao.Id == IdMissao.Padre && jogador.BillyEncontrado) return true;
+        if (missao.Id == IdMissao.MissaoPadre && jogador.BillyEncontrado) return true;
 
-        if (missao.Id == IdMissao.Professora && jogador.MaryEncontrada) return true;
+        if (missao.Id == IdMissao.MissaoProfessora && jogador.MaryEncontrada) return true;
 
         if (missao.ItemNecessario == null) return false;
             

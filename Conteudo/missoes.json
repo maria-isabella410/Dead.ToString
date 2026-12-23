@@ -1,0 +1,7 @@
+[
+    {"id": "MissaoPolicial", "nome": "'Abra a sala de armas'", "descricao": "Encontre a chave da sala de armas, traga-a para o policial Ethan e você ganhará uma arma como agradecimento.\n\n", "item_necessario": "chave_sala_de_armas", "recompensa": "shotgun"},
+    {"id": "MissaoCientista", "nome": "'Encontre o diário perdido'", "descricao": "Encontre o diário de Mark, colega do cientista Freddie. Dessa forma, o antídoto poderá ser finalizado.", "item_necessario": "diario", "recompensa": "antidoto"},
+    {"id": "MissaoPadre", "nome": "'Billy está desaparecido'", "descricao": "Encontre o cachorrinho do padre John e tragâ-o bem. Se conseguir fazer isso, será recompensando com um dos suprimentos que o padre tem guardado.", "item_necessario": null, "recompensa": "comida"},    
+    {"id": "MissaoEnfermeira", "nome": "'Traga-me bandagens'", "descricao": "Encontre uma caixa de bandagens para a enfermeira Grace, assim ela poderá tratar os próprios ferimentos e os seus em seguida.\n\n", "item_necessario": null, "recompensa": null},
+    {"id": "MissaoProfessora", "nome": "'Mary está sozinha'", "descricao": "", "item_necessario": null, "recompensa": "kit_medico"}     
+]

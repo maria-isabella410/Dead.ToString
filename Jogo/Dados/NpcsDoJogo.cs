@@ -1,7 +1,6 @@
 using rpgMissoesDoJogo;
 using rpgNpc;
 using rpgDialogo;
-using rpgJogador;
 
 namespace rpgNpcsDoJogo;
 

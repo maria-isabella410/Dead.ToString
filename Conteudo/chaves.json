@@ -1,0 +1,7 @@
+[
+    {"id": "chave_sala_de_armas", "nome": "Chave da sala de armas", "descricao": "A chave que abre a sala de armas da delegacia.", "tipo": "SalaDeArmas", "texto_diario": null},
+    {"id": "chave_sala_de_aula", "nome": "Chave da sala de aula", "descricao": "A chave que abre as salas de aula da escola.", "tipo": "SalaDeAula", "texto_diario": null},
+    {"id": "chave_sala_de_arquivos", "nome": "Chave da sala de arquivos", "descricao": "A chave que abre a sala de arquivos da biblioteca.", "tipo": "SalaBiblioteca", "texto_diario": null},
+    {"id": "chave_estoque_hospital", "nome": "Chave do estoque", "descricao": "A chave que abre o estoque do hospital.", "tipo": "EstoqueHospital", "texto_diario": null},
+    {"id": "chave_area_experimentos_laboratorio", "nome": "Chave da área de experimentos", "descricao": "A chave que abre a área de experimentos do laboratório.", "tipo": "Laboratorio", "texto_diario": null}                
+]

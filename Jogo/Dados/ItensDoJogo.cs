@@ -7,6 +7,7 @@ using rpgTipoArma;
 using rpgTipoChave;
 using rpgTipoMunicao;
 using rpgTipoItem;
+using rpgConteudo;
 
 namespace rpgItensDoJogo;
 
@@ -29,23 +30,23 @@ public class ItensDoJogo
     //consumiveis
     public static Consumivel CriaBandagem()
     {
-        return new Consumivel("Bandagem", "Recupera um pouco da sua vida. (Cura 12 HP)", TipoItem.ConsumivelGeral, 12, null);
+        return CatalogoDeConsumiveis.Criar("bandagem");
     }
     public static Consumivel CriaKitMed()
     {
-        return new Consumivel("Kit Médico", "Recupera grande parte da sua vida. (Cura 35 HP)", TipoItem.ConsumivelGeral, 35, null);
+        return CatalogoDeConsumiveis.Criar("kit_medico");
     }
     public static Consumivel CriaSpray()
     {
-        return new Consumivel("Spray", "Recupera boa parte sua vida. (Cura 22 HP)", TipoItem.ConsumivelGeral, 22, null);
+        return CatalogoDeConsumiveis.Criar("spray");
     }
     public static Consumivel CriaAgua()
     {
-        return new Consumivel("Garrafa de Água", "Mata sua sede. (Cura 8 HP)", TipoItem.ConsumivelGeral, 8, null);
+        return CatalogoDeConsumiveis.Criar("agua");
     }
     public static Consumivel CriaComidaEnlatada()
     {
-        return new Consumivel("Comida enlatada", "Uma comida feita para durar bastante. (Cura 15 HP)", TipoItem.ConsumivelGeral, 15, null);
+        return CatalogoDeConsumiveis.Criar("comida");
     }
     public static Consumivel CriaAntidoto()
     {

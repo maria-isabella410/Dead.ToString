@@ -1,0 +1,4 @@
+[
+    {"id": "municao_pistola", "nome": "Munição Pistola", "descricao": "Um pente com 12 balas.", "tipo": "MunicaoPistola", "quantidade": 12, "texto_diario": null},
+    {"id": "municao_shotgun", "nome": "Munição Shotgun", "descricao": "8 cartuchos.", "tipo": "MunicaoShotgun", "quantidade": 8, "texto_diario": null}    
+]

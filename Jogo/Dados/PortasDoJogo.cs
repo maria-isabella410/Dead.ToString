@@ -1,9 +1,5 @@
-using rpgTipoChave;
 using rpgPorta;
-using rpgSalasDoJogo;
 using rpgSala;
-using rpgMapa;
-using rpgChave;
 using rpgItensDoJogo;
 using rpgLocal;
 
