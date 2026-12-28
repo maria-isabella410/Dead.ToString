@@ -1,5 +1,3 @@
-using System.Data;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using rpgConsumivel;
 using rpgTipoItem;
@@ -23,8 +21,8 @@ public static class CatalogoDeConsumiveis
         string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "consumiveis.json");
         string texto = File.ReadAllText(path);
 
-        var opcoes = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-        var lista = JsonSerializer.Deserialize<List<ConsumivelDados>>(texto, opcoes) ?? new();
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var lista = JsonSerializer.Deserialize<List<ConsumivelDados>>(texto, options) ?? new();
 
         return lista.ToDictionary(item => item.Id);
     }

@@ -1,51 +1,420 @@
-[
-    {"id": "rua_principal", "nome": "Rua Principal", "descricao": "A rua que conecta os principais pontos da cidade", "porta_trancada": null, "saidas": [], "salas": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "floresta", "nome": "Floresta", "descricao": "Uma grande floresta na extremidade da cidade", "porta_trancada": null, "saidas": [], "salas": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "igreja", "nome": "Igreja", "descricao": "Uma igreja local, mas está toda ensanguentada e com as janelas quebradas. Deve ter sido um abrigo no início do surto", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "mercado", "nome": "Mercado", "descricao": "Um mercado todo bagunçado, aparentemente foi para onde muitas pessoas vieram no início do surto", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "casa_abandonada", "nome": "Casa Abandonada", "descricao": "Uma casa velha e quebrada", "porta_trancada": "porta_casa_abandonada", "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "delegacia", "nome": "Delegacia", "descricao": "A delegacia municipal, parece relativamente segura, com as janelas blindadas e ainda intactas", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "posto_de_gasolina", "nome": "Posto de Gasolina", "descricao": "Um posto de gasolina pequeno com uma lojinha de conveniencia. Tome cuidado por onde esbarra, pois há muitos carros abandonados e os alarmes podem soar", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "escola", "nome": "Escola", "descricao": "Uma escola estadual, sempre vívida com crianças. Mas hoje, os portões estão abertos e há diversos corpos no pátio", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "hospital", "nome": "Hospital", "descricao": "Um grande hospital que ajudou muitos feridos no início do surto e suportou por muito tempo. Mas até mesmo as coisas boas têm seu fim", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "laboratorio", "nome": "Laboratório", "descricao": "O laboratório federal, onde os principais estudos eram feitos. O que ele guarda pode mudar tudo", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},
-    {"id": "biblioteca", "nome": "Biblioteca", "descricao": "A biblioteca central da cidade, com diversas enciclopédias", "porta_trancada": null, "saidas": [], "salas": [], "itens": [], "zombies": [], "npcs": []},                                        
-
-
-
-
-
-    {"id": "sala_de_armas", "nome": "Sala de Armas", "descricao": "Uma porta reforçada dá acesso a suportes de metal com escopetas, munições e coletes táticos. O arsenal que o policial Ethan precisava para resistir", "local_pertencente": "", "porta_trancada": "porta_sala_de_armas", "itens": [], "zombies": [], "npcs": []},
-    {"id": "sala_de_aula", "nome": "Sala de Aula", "descricao": "Carteiras empilhadas contra a porta e desenhos infantis na parede. No fundo do cômodo, a pequena Mary se esconde encolhida, assustada com o barulho dos infectados", "local_pertencente": "", "porta_trancada": "porta_sala_de_aula", "itens": [], "zombies": [], "npcs": []},
-    {"id": "sala_de_arquivos", "nome": "Sala de Arquivos", "descricao": "Prateleiras altas repletas de pastas confidenciais e documentos antigos. Em uma das mesas, há arquivos cruciais para as pesquisas do cientista Freddie", "local_pertencente": "", "porta_trancada": "porta_sala_de_arquivos", "itens": [], "zombies": [], "npcs": []},
-    {"id": "estoque_do_hospital", "nome": "Estoque", "descricao": "Prateleiras organizadas e caixas lacradas contendo antissépticos, gazes, seringas e itens de cura essenciais para socorrer os feridos", "local_pertencente": "", "porta_trancada": "porta_estoque_do_hospital", "itens": [], "zombies": [], "npcs": []},
-    {"id": "sala_de_experimentos_laboratorio", "nome": "Sala de Experimentos", "descricao": "Tubos de ensaio quebrados, centrífugas ainda ligadas e equipamentos de ponta. E ao longe, uma figura assustadora...", "local_pertencente": "", "porta_trancada": "porta_sala_de_experimentos", "itens": [], "zombies": [], "npcs": []},
-
-
-
-    {"id": "recepcao_delegacia", "nome": "Recepção", "descricao": "A recepção da delegacia. Está virada de cabeça para baixo, com papéis jogados e sangue espalhado pelo chão...", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "vestiario_delegacia", "nome": "Vestiário", "descricao": "Armários de metal arrombados e fardamentos rasgados pelo chão. Um forte cheiro de suor e mofo impregna o ar", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "recepcao_biblioteca", "nome": "Recepção", "descricao": "Apesar do sangue manchando as paredes, a recepção antiquada ainda tem seu charme", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "sala_de_estudos_biblioteca", "nome": "Sala de Estudos", "descricao": "Feita para estudantes aproveitarem melhor o silêncio da biblioteca", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},        
-    {"id": "corredores_mercado", "nome": "Corredores", "descricao": "Prateleiras tombadas e embalagens rasgadas cobrem o chão. O cheiro de comida estragada é insuportável", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "estoque_mercado", "nome": "Estoque", "descricao": "Caixas de papelão rasgadas e pallets vazios. Quem passou por aqui levou quase tudo", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "escritorio_do_gerente_mercado", "nome": "Escritório do Gerente", "descricao": "Documentos espalhados sobre a mesa de madeira e monitores quebrados", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "patio_escola", "nome": "Pátio", "descricao": "Mochilas infantis e brinquedos espalhados no gramado cinzento, manchado por poças de sangue seco", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "corredores_escola", "nome": "Corredores", "descricao": "Armários amassados e pichações de socorro nas paredes", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "refeitorio_escola", "nome": "Refeitório", "descricao": "Mesas compridas viradas como barricadas improvisadas", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "enfermaria_escola", "nome": "Enfermaria", "descricao": "Macas dobráveis com lençóis manchados e frascos de antisséptico vazios espalhados pelo piso de linóleo", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "hall_de_entrada_laboratorio", "nome": "Hall de Entrada", "descricao": "Luzes de emergência piscando em vermelho. O vidro da catraca de acesso está completamente estilhaçado", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "sala_de_seguranca_laboratorio", "nome": "Sala de Segurança", "descricao": "Múltiplos monitores exibindo estática e botões de alarme piscando", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "sala_casa", "nome": "Sala", "descricao": "Móveis cobertos por lençóis encardidos e uma camada espessa de poeira. Fotos de família continuam na parede", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "quarto_casa", "nome": "Quarto", "descricao": "A cama está desarrumada e as gavetas das cômodas foram arrancadas e viradas no chão", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "cozinha_casa", "nome": "Cozinha", "descricao": "Pratos quebrados na pia e moscas sobre os restos da última refeição que nunca foi terminada", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "porao_casa", "nome": "Porão", "descricao": "Um cômodo escuro e úmido, abarrotado de caixas velhas. A luz que vem da escada mal consegue iluminar os cantos", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "presbiterio_casa", "nome": "Presbitério", "descricao": "Bancos de madeira alinhados em direção ao altar, com velas queimadas até o fim e bíblias rasgadas", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "sacristia_casa", "nome": "Sacristia", "descricao": "Armários de madeira nobre abertos, com túnicas sagradas jogadas no chão e cálices de metal amassados", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "loja_de_conveniencia_posto", "nome": "Loja de Conveniência", "descricao": "Geladeiras abertas e prateleiras vazias. O balcão do caixa está manchado de sangue", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "patio_posto", "nome": "Pátio", "descricao": "Bombas de combustível desligadas e veículos abandonados com as portas abertas", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "garagem_posto", "nome": "Garagem", "descricao": "Carros erguidos nos elevadores hidráulicos e ferramentas espalhadas pela bancada. Manchas recentes de óleo cobrem o chão", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "recepcao_hospital", "nome": "Recepção", "descricao": "Cadeiras de rodas abandonadas e fichas médicas espalhadas. A fita de isolamento ainda cerca o balcão", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "uti_hospital", "nome": "UTI", "descricao": "Monitores desligados e macas cobertas de sangue seco. O cheiro de produtos químicos ainda é forte", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []},
-    {"id": "necroterio_hospital", "nome": "Necrotério", "descricao": "Gavetas de aço inoxidável abertas e fétidas. A temperatura ambiente subiu bastante desde que a energia caiu", "local_pertencente": "", "porta_trancada": null, "itens": [], "zombies": [], "npcs": []}                    
-]
+{
+    "locais": [
+        {
+            "id": "rua_principal",
+            "nome": "Rua Principal",
+            "descricao": "A rua que conecta os principais pontos da cidade",
+            "saidas": {"norte": "igreja", "sul": "delegacia", "leste": "escola", "oeste": "mercado"},
+            "salas": null,
+            "itens": [
+                {"id": "faca", "chance": 100},
+                {"id": "agua", "chance": 100},
+                {"id": "bandagem", "chance": 100},
+                {"id": "comida", "chance": 50},
+                {"id": "municao_pistola", "chance": 30}
+            ],
+            "zombies": {"id": "zombie_comum", "chance": 100}
+        },
+        {
+            "id": "floresta",
+            "nome": "Floresta",
+            "descricao": "Uma grande floresta na extremidade da cidade",
+            "saidas": {"sul": "igreja"},
+            "salas": null,
+            "itens": [
+                {"id": "municao_pistola", "chance": 100},
+                {"id": "agua", "chance": 35},
+                {"id": "bandagem", "chance": 25}
+            ],
+            "zombies": [
+                {"id": "zombie_comum", "chance": 100},
+                {"id": "zombie_jumper", "chance": 20}
+            ],
+            "npcs": "cachorro"
+        },
+        {
+            "id": "igreja",
+            "nome": "Igreja",
+            "descricao": "Uma igreja local, mas está toda ensanguentada e com as janelas quebradas. Deve ter sido um abrigo no início do surto",
+            "saidas": {"norte": "floresta", "sul": "rua_principal"},
+            "salas": [
+                {
+                    "id": "presbiterio_igreja",
+                    "nome": "Presbitério",
+                    "descricao": "Bancos de madeira alinhados em direção ao altar, com velas queimadas até o fim e bíblias rasgadas",
+                    "itens": [
+                        {"id": "comida", "chance": 100},
+                        {"id": "municao_pistola", "chance": 50}
+                    ],
+                    "zombies": {"id": "zombie_comum", "chance": 50},
+                    "npcs": "padre"
+                },
+                {
+                    "id": "sacristia_igreja",
+                    "nome": "Sacristia",
+                    "descricao": "Armários de madeira nobre abertos, com túnicas sagradas jogadas no chão e cálices de metal amassados",
+                    "itens": [
+                        {"id": "bandagem", "chance": 50},
+                        {"id": "agua", "chance": 40},
+                        {"id": "kit_medico", "chance": 15}
+                    ],
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 100},
+                        {"id": "zombie_jumper", "chance": 10}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "mercado",
+            "nome": "Mercado",
+            "descricao": "Um mercado todo bagunçado, aparentemente foi para onde muitas pessoas vieram no início do surto",
+            "saidas": {"leste": "rua_principal", "sul": "posto_de_gasolina"},
+            "salas": [
+                {
+                    "id": "corredores_mercado",
+                    "nome": "Corredores",
+                    "descricao": "Prateleiras tombadas e embalagens rasgadas cobrem o chão. O cheiro de comida estragada é insuportável",
+                    "itens": [
+                        {"id": "comida", "chance": 100},
+                        {"id": "bandagem", "chance": 45}
+                    ],
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 80},
+                        {"id": "zombie_armadurado", "chance": 100},
+                        {"id": "zombie_jumper", "chance": 100}
+                    ]
+                },
+                {
+                    "id": "estoque_mercado",
+                    "nome": "Estoque",
+                    "descricao": "Caixas de papelão rasgadas e pallets vazios. Quem passou por aqui levou quase tudo",
+                    "itens": [
+                        {"id": "agua", "chance": 100},
+                        {"id": "comida", "chance": 65},
+                        {"id": "kit_medico", "chance": 40}
+                    ],
+                    "zombies": {"id": "zombie_armadurado", "chance": 100}
+                },
+                {
+                    "id": "escritorio_do_gerente_mercado",
+                    "nome": "Escritório do Gerente",
+                    "descricao": "Documentos espalhados sobre a mesa de madeira e monitores quebrados",
+                    "itens": [
+                        {"id": "municao_pistola", "chance": 50},
+                        {"id": "municao_shotgun", "chance": 40},
+                        {"id": "spray", "chance": 40}
+                    ],
+                    "zombies": {"id": "zombie_tank", "chance": 5}
+                }
+            ]
+        },
+        {
+            "id": "casa_abandonada",
+            "nome": "Casa Abandonada",
+            "descricao": "Uma casa velha e quebrada",
+            "porta_trancada": "porta_casa_abandonada",
+            "saidas": [],
+            "salas": [
+                {
+                    "id": "sala_casa",
+                    "nome": "Sala",
+                    "descricao": "Móveis cobertos por lençóis encardidos e uma camada espessa de poeira. Fotos de família continuam na parede",
+                    "itens": {"id": "agua", "chance": 100}
+                },
+                {
+                    "id": "quarto_casa",
+                    "nome": "Quarto",
+                    "descricao": "A cama está desarrumada e as gavetas das cômodas foram arrancadas e viradas no chão",
+                    "itens": [
+                        {"id": "mochila", "chance": 100},
+                        {"id": "spray", "chance": 35}
+                    ],
+                    "zombies": {"id": "zombie_comum", "chance": 90}
+                },
+                {
+                    "id": "cozinha_casa",
+                    "nome": "Cozinha",
+                    "descricao": "Pratos quebrados na pia e moscas sobre os restos da última refeição que nunca foi terminada",
+                    "itens": [
+                        {"id": "comida", "chance": 60},
+                        {"id": "bandagem", "chance": 50}
+                    ],
+                    "zombies": {"id": "zombie_comum", "chance": 40}
+                },
+                {
+                    "id": "porao_casa",
+                    "nome": "Porão",
+                    "descricao": "Um cômodo escuro e úmido, abarrotado de caixas velhas. A luz que vem da escada mal consegue iluminar os cantos",
+                    "itens": [
+                        {"id": "municao_pistola", "chance": 50},
+                        {"id": "municao_shotgun", "chance": 35}
+                    ],
+                    "zombies": {"id": "zombie_armadurado", "chance": 100}
+                }
+            ]
+        },
+        {
+            "id": "delegacia",
+            "nome": "Delegacia",
+            "descricao": "A delegacia municipal, parece relativamente segura, com as janelas blindadas e ainda intactas",
+            "saidas": {"norte": "rua_principal", "sul": "posto_de_gasolina"},
+            "salas": [
+                {
+                    "id": "sala_de_armas",
+                    "nome": "Sala de Armas",
+                    "descricao": "Uma porta reforçada dá acesso a suportes de metal com escopetas, munições e coletes táticos. O arsenal que o policial Ethan precisava para resistir",
+                    "porta_trancada": "porta_sala_de_armas",
+                    "itens": [
+                        {"id": "colete", "chance": 100},
+                        {"id": "municao_shotgun", "chance": 100}
+                    ]
+                },
+                {
+                    "id": "recepcao_delegacia",
+                    "nome": "Recepção",
+                    "descricao": "A recepção da delegacia. Está virada de cabeça para baixo, com papéis jogados e sangue espalhado pelo chão...",
+                    "itens": [
+                        {"id": "pistola", "chance": 100},
+                        {"id": "municao_pistola", "chance": 100}
+                    ],
+                    "zombies": {"id": "zombie_armadurado", "chance": 100},
+                    "npcs": "policial"
+                },
+                {
+                    "id": "vestiario_delegacia",
+                    "nome": "Vestiário",
+                    "descricao": "Armários de metal arrombados e fardamentos rasgados pelo chão. Um forte cheiro de suor e mofo impregna o ar",
+                    "itens": {"id": "bandagem", "chance": 40},
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 100},
+                        {"id": "zombie_comum", "chance": 50}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "posto_de_gasolina",
+            "nome": "Posto de Gasolina",
+            "descricao": "Um posto de gasolina pequeno com uma lojinha de conveniencia. Tome cuidado por onde esbarra, pois há muitos carros abandonados e os alarmes podem soar",
+            "saidas": {"norte": "delegacia", "sul": "hospital"},
+            "salas": [
+                {
+                    "id": "loja_de_conveniencia_posto",
+                    "nome": "Loja de Conveniência",
+                    "descricao": "Geladeiras abertas e prateleiras vazias. O balcão do caixa está manchado de sangue",
+                    "itens": [
+                        {"id": "agua", "chance": 100},
+                        {"id": "chave_sala_de_armas", "chance": 100},
+                        {"id": "comida", "chance": 70},
+                        {"id": "bandagem", "chance": 45}
+                    ],
+                    "zombies": {"id": "zombie_jumper", "chance": 100}
+                },
+                {
+                    "id": "patio_posto",
+                    "nome": "Pátio",
+                    "descricao": "Bombas de combustível desligadas e veículos abandonados com as portas abertas",
+                    "itens": [
+                        {"id": "mapa", "chance": 100},
+                        {"id": "spray", "chance": 30}
+                    ],
+                    "zombies": {"id": "zombie_comum", "chance": 100}
+                },
+                {
+                    "id": "garagem_posto",
+                    "nome": "Garagem",
+                    "descricao": "Carros erguidos nos elevadores hidráulicos e ferramentas espalhadas pela bancada. Manchas recentes de óleo cobrem o chão",
+                    "itens": [
+                        {"id": "pe_de_cabra", "chance": 100},
+                        {"id": "municao_pistola", "chance": 50}
+                    ],
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 100},
+                        {"id": "zombie_armadurado", "chance": 50}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "escola",
+            "nome": "Escola",
+            "descricao": "Uma escola municipal, sempre vívida com crianças. Mas hoje, os portões estão abertos e há diversos corpos no pátio",
+            "saidas": {"oeste": "rua_principal", "sul": "biblioteca"},
+            "salas": [
+                {
+                    "id": "sala_de_aula",
+                    "nome": "Sala de Aula",
+                    "descricao": "Carteiras empilhadas contra a porta e desenhos infantis na parede. No fundo do cômodo, a pequena Mary se esconde encolhida, assustada com o barulho dos infectados",
+                    "porta_trancada": "porta_sala_de_aula",
+                    "itens": [],
+                    "npcs": "crianca"
+                },
+                {
+                    "id": "patio_escola",
+                    "nome": "Pátio",
+                    "descricao": "Mochilas infantis e brinquedos espalhados no gramado cinzento, manchado por poças de sangue seco",
+                    "itens": {"id": "agua", "chance": 25},
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 100},
+                        {"id": "zombie_comum", "chance": 20}
+                    ]
+                },
+                {
+                    "id": "corredores_escola",
+                    "nome": "Corredores",
+                    "descricao": "Armários amassados e pichações de socorro nas paredes",
+                    "itens": [
+                        {"id": "comida", "chance": 100},
+                        {"id": "municao_pistola", "chance": 35}
+                    ],
+                    "npcs": "professora"
+                },
+                {
+                    "id": "refeitorio_escola",
+                    "nome": "Refeitório",
+                    "descricao": "Mesas compridas viradas como barricadas improvisadas",
+                    "itens": [],
+                    "zombies": {"id": "zombie_tank", "chance": 100}
+                },
+                {
+                    "id": "enfermaria_escola",
+                    "nome": "Enfermaria",
+                    "descricao": "Macas dobráveis com lençóis manchados e frascos de antisséptico vazios espalhados pelo piso de linóleo",
+                    "itens": [
+                        {"id": "chave_sala_de_aula", "chance": 100},
+                        {"id": "bandagem", "chance": 100},
+                        {"id": "agua", "chance": 35}
+                    ],
+                    "zombies": {"id": "zombie_armadurado", "chance": 100}
+                }
+            ]
+        },
+        {
+            "id": "hospital",
+            "nome": "Hospital",
+            "descricao": "Um grande hospital que ajudou muitos feridos no início do surto e suportou por muito tempo. Mas até mesmo as coisas boas têm seu fim",
+            "saidas": {"norte": "posto_de_gasolina", "sul": "laboratorio", "leste": "biblioteca", "oeste": "casa_abandonada"},
+            "salas": [
+                {
+                    "id": "estoque_do_hospital",
+                    "nome": "Estoque",
+                    "descricao": "Prateleiras organizadas e caixas lacradas contendo antissépticos, gazes, seringas e itens de cura essenciais para socorrer os feridos",
+                    "porta_trancada": "porta_estoque_do_hospital",
+                    "itens": {"id": "caixa_de_bandagens", "chance": 100}
+                },
+                {
+                    "id": "recepcao_hospital",
+                    "nome": "Recepção",
+                    "descricao": "Cadeiras de rodas abandonadas e fichas médicas espalhadas. A fita de isolamento ainda cerca o balcão",
+                    "itens": [
+                        {"id": "chave_estoque_hospital", "chance": 100},
+                        {"id": "municao_pistola", "chance": 40}
+                    ],
+                    "zombies": {"id": "zombie_armadurado", "chance": 100}
+                },
+                {
+                    "id": "uti_hospital",
+                    "nome": "UTI",
+                    "descricao": "Monitores desligados e macas cobertas de sangue seco. O cheiro de produtos químicos ainda é forte",
+                    "itens": [
+                        {"id": "bandagem", "chance": 100},
+                        {"id": "spray", "chance": 65},
+                        {"id": "agua", "chance": 40},
+                        {"id": "municao_shotgun", "chance": 35}
+                    ],
+                    "zombies": [
+                        {"id": "zombie_armadurado", "chance": 100},
+                        {"id": "zombie_jumper", "chance": 40}
+                    ],
+                    "npcs": "enfermeira"
+                },
+                {
+                    "id": "necroterio_hospital",
+                    "nome": "Necrotério",
+                    "descricao": "Gavetas de aço inoxidável abertas e fétidas. A temperatura ambiente subiu bastante desde que a energia caiu",
+                    "itens": {"id": "spray", "chance": 45},
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 100},
+                        {"id": "zombie_armadurado", "chance": 100},
+                        {"id": "zombie_comum", "chance": 60}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "laboratorio",
+            "nome": "Laboratório",
+            "descricao": "O laboratório federal, onde os principais estudos eram feitos. O que ele guarda pode mudar tudo",
+            "saidas": {"norte": "hospital"},
+            "salas": [
+                {
+                    "id": "sala_de_experimentos_laboratorio",
+                    "nome": "Sala de Experimentos",
+                    "descricao": "Tubos de ensaio quebrados, centrífugas ainda ligadas e equipamentos de ponta. E ao longe, uma figura assustadora...",
+                    "porta_trancada": "porta_sala_de_experimentos",
+                    "zombies": {"id": "zombie_final", "chance": 100}
+                },
+                {
+                    "id": "hall_de_entrada_laboratorio",
+                    "nome": "Hall de Entrada",
+                    "descricao": "Luzes de emergência piscando em vermelho. O vidro da catraca de acesso está completamente estilhaçado",
+                    "itens": [
+                        {"id": "spray", "chance": 100},
+                        {"id": "kit_medico", "chance": 35}
+                    ],
+                    "zombies": [
+                        {"id": "zombie_comum", "chance": 100},
+                        {"id": "zombie_comum", "chance": 100}
+                    ]
+                },
+                {
+                    "id": "sala_de_seguranca_laboratorio",
+                    "nome": "Sala de Segurança",
+                    "descricao": "Múltiplos monitores exibindo estática e botões de alarme piscando",
+                    "itens": [
+                        {"id": "chave_area_experimentos_laboratorio", "chance": 100},
+                        {"id": "municao_shotgun", "chance": 45},
+                        {"id": "kit_medico", "chance": 35}
+                    ],
+                    "zombies": [
+                        {"id": "zombie_armadurado", "chance": 100},
+                        {"id": "zombie_jumper", "chance": 100}
+                    ],
+                    "npcs": "cientista"
+                }
+            ]
+        },
+        {
+            "id": "biblioteca",
+            "nome": "Biblioteca",
+            "descricao": "A biblioteca central da cidade, com diversas enciclopédias",
+            "saidas": {"norte": "escola", "oeste": "hospital"},
+            "salas": [
+                {
+                    "id": "sala_de_arquivos",
+                    "nome": "Sala de Arquivos",
+                    "descricao": "Prateleiras altas repletas de pastas confidenciais e documentos antigos. Em uma das mesas, há arquivos cruciais para as pesquisas do cientista Freddie",
+                    "porta_trancada": "porta_sala_de_arquivos",
+                    "itens": []
+                },
+                {
+                    "id": "recepcao_biblioteca",
+                    "nome": "Recepção",
+                    "descricao": "Apesar do sangue manchando as paredes, a recepção antiquada ainda tem seu charme",
+                    "itens": {"id": "bandagem", "chance": 30},
+                    "zombies": {"id": "zombie_comum", "chance": 100}
+                },
+                {
+                    "id": "sala_de_estudos_biblioteca",
+                    "nome": "Sala de Estudos",
+                    "descricao": "Feita para estudantes aproveitarem melhor o silêncio da biblioteca",
+                    "itens": [
+                        {"id": "chave_sala_de_arquivos", "chance": 100},
+                        {"id": "agua", "chance": 30}
+                    ]
+                }
+            ]
+        } 
+    ]
+}    

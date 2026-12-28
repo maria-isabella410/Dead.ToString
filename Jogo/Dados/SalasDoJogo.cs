@@ -644,6 +644,6 @@ public class SalasDoJogo
         salaDeSegurancaLaboratorio.AdicionarZombie(ZombiesDoJogo.CriaZombieJumper());
         hallEntradaLaboratorio.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
         hallEntradaLaboratorio.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
-        areaExperimentosLaboratorio.AdicionarZombie(ZombiesDoJogo.CriaZombieFinal());    
+        areaExperimentosLaboratorio.AdicionarZombie(ZombiesDoJogo.CriaZombieFinal());
     }                                                                                
 }

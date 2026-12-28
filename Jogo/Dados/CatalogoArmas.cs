@@ -1,0 +1,42 @@
+using System.Dynamic;
+using System.Text.Json;
+using rpgArma;
+using rpgTipoArma;
+using rpgTipoMunicao;
+
+namespace rpgConteudo;
+
+public class ArmasDados
+{
+    public string Id {get; set;} = "";
+    public string Nome {get; set;} = "";
+    public string Descricao {get; set;} = "";
+    public int Dano {get; set;}
+    public TipoArma Tipo {get; set;}
+    public TipoMunicao? TipoMunicao {get; set;}
+    public int? CapacidadeMunicao {get; set;}
+    public List<string> DescricoesAtaque = new List<string>();
+}
+
+public static class CatalogoArmas
+{
+    private static readonly Dictionary<string, ArmasDados> _dados = Carregar();
+
+    private static Dictionary<string, ArmasDados> Carregar()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "armas.json");
+        string texto = File.ReadAllText(path);
+
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var lista = JsonSerializer.Deserialize<List<ArmasDados>>(texto, options) ?? new();
+
+        return lista.ToDictionary(arma => arma.Id);
+    }
+
+    public static Arma Criar(string id)
+    {
+        if(!_dados.TryGetValue(id, out var arma)) throw new InvalidOperationException($"Arma '{id}' não existe em armas.json");
+
+        return new Arma(arma.Nome, arma.Descricao, arma.Dano, arma.Tipo, arma.TipoMunicao, arma.CapacidadeMunicao, arma.CapacidadeMunicao, arma.DescricoesAtaque, null);
+    }
+}
