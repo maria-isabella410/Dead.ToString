@@ -59,7 +59,7 @@ public class GerenciadorMissoes
                 Console.WriteLine($"\nMissão concluída! O item de recompensa [{missao.Recompensa.Nome}] foi adicionado ao seu inventário.\n");
             }
         }
-        else if(missao.Recompensa == null && missao.Id == IdMissao.Enfermeira)
+        else if(missao.Recompensa == null && missao.Id == IdMissao.MissaoEnfermeira)
         {
             Console.WriteLine("\nMissão concluída! A Enfermeira Grace irá tratar seus ferimentos.");
 
@@ -72,7 +72,7 @@ public class GerenciadorMissoes
     }
     public bool EhPossivelFazerAntidoto(Missao missao)
     {
-        if (missao.Id != IdMissao.Cientista) return false;
+        if (missao.Id != IdMissao.MissaoCientista) return false;
 
         if (!missao.Concluida) return false;
 

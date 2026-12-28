@@ -13,7 +13,7 @@ public class NpcsDados
     public int Vida {get; set;}
     public int Defesa {get; set;}
     public string Descricao_Fisica {get; set;} = "";
-    public IdMissao Missao {get; set;}
+    public Missao? Missao {get; set;} = null;
     public Dialogo Dialogo {get; set;} = null!;
 }
 

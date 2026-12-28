@@ -11,10 +11,10 @@ namespace rpgConteudo;
 public class PortasDados
 {
     public string Id {get; set;} = "";
-    public Local? Local_Pertencente {get; set;}
-    public Sala? Sala_Pertencente {get; set;}
-    public Chave? Chave_Necessaria {get; set;}
-    public Item? Item_Necessario {get; set;}
+    public string? Local_Pertencente {get; set;}
+    public string? Sala_Pertencente {get; set;}
+    public string? Chave_Necessaria {get; set;}
+    public string? Item_Necessario {get; set;}
 }
 
 public static class CatalogoPortas
@@ -32,10 +32,20 @@ public static class CatalogoPortas
         return lista.ToDictionary(porta => porta.Id);
     }
 
-    public static Porta Criar(string id)
+    public static PortasDados ObterDados(string id)
     {
-        if(!_dados.TryGetValue(id, out var porta)) throw new InvalidOperationException($"Porta '{id}' não existe em portas.json");
+        if (!_dados.TryGetValue(id, out var dados))
+            throw new InvalidOperationException($"Porta '{id}' não existe em portas.json");
 
-        return new Porta(porta.Local_Pertencente, porta.Sala_Pertencente, porta.Chave_Necessaria, porta.Item_Necessario);
+        return dados;
+    }
+
+    public static Porta Criar(string id, Local? localPertencente = null, Sala? salaPertencente = null, Chave? chaveNecessaria = null, Item? itemNecessario = null)
+    {
+        _ = ObterDados(id);
+
+        return new Porta(localPertencente, salaPertencente, chaveNecessaria, itemNecessario);
     }
 }
+
+//FALTA ARRUMAR

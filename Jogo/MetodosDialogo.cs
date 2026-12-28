@@ -194,7 +194,7 @@ public class MetodosDialogo
                         {
                             Console.WriteLine($"\n{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", _jogador.Nome)}");
                         }
-                        if (npc.Missao?.Id == IdMissao.Policial)
+                        if (npc.Missao?.Id == IdMissao.MissaoPolicial)
                         {
                             var salaArmas = _jogador.LocalAtual.Salas.FirstOrDefault(sala => sala.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase));
 
@@ -363,7 +363,7 @@ public class MetodosDialogo
 
             Missao.MissaoAceita(_jogador);
 
-            if (npc.Missao.Id == IdMissao.Cientista)
+            if (npc.Missao.Id == IdMissao.MissaoCientista)
             {
                 _mapa?.LiberarDiarioCientista();
             }  
