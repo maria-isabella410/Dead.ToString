@@ -10,9 +10,10 @@ public class ConsumivelDados
     public string Nome {get; set;} = "";
     public string Descricao {get; set;} = "";
     public int Cura {get; set;}
+    public TipoItem Tipo {get; set;}
 }
 
-public static class CatalogoDeConsumiveis
+public static class CatalogoConsumiveis
 {
     private static readonly Dictionary<string, ConsumivelDados> _dados = Carregar();
 
@@ -24,13 +25,13 @@ public static class CatalogoDeConsumiveis
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         var lista = JsonSerializer.Deserialize<List<ConsumivelDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(item => item.Id);
+        return lista.ToDictionary(consumivel => consumivel.Id);
     }
 
     public static Consumivel Criar(string id)
     {
-        if(!_dados.TryGetValue(id, out var item)) throw new InvalidOperationException($"Consumível '{id}' não existe em consumiveis.json");
+        if(!_dados.TryGetValue(id, out var consumivel)) throw new InvalidOperationException($"Consumível '{id}' não existe em consumiveis.json");
 
-        return new Consumivel(item.Nome, $"{item.Descricao} (Cura {item.Cura} HP)", TipoItem.ConsumivelGeral, item.Cura, null);
+        return new Consumivel(consumivel.Nome, $"{consumivel.Descricao} (Cura {consumivel.Cura} HP)", consumivel.Tipo, consumivel.Cura, null);
     }
 }

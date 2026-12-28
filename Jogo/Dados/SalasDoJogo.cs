@@ -5,6 +5,7 @@ using rpgNpcsDoJogo;
 using rpgItensDoJogo;
 using rpgZombiesDoJogo;
 using rpgPorta;
+using rpgConteudo;
 
 namespace rpgSalasDoJogo;
 

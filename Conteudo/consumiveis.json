@@ -3,36 +3,42 @@
         "id": "bandagem",
         "nome": "Bandagem",
         "descricao": "Recupera um pouco da sua vida.",
+        "tipo": "ConsumivelGeral",
         "cura": 12
     },
     {
         "id": "kit_medico",
         "nome": "Kit Médico",
         "descricao": "Recupera grande parte da sua vida.",
+        "tipo": "ConsumivelGeral",
         "cura": 35
     },
     {
         "id": "spray",
         "nome": "Spray",
         "descricao": "Recupera boa parte sua vida.",
+        "tipo": "ConsumivelGeral",
         "cura": 22
     },
     {
         "id": "agua",
         "nome": "Garrada de Água",
         "descricao": "Mata sua sede.",
+        "tipo": "ConsumivelGeral",
         "cura": 8
     },
     {
         "id": "comida",
         "nome": "Comida Enlatada",
         "descricao": "Uma comida feita para durar bastante.",
+        "tipo": "ConsumivelGeral",
         "cura": 150
     },
     {
         "id": "antidoto",
         "nome": "Antídoto",
         "descricao": "A esperança da humanidade.",
+        "tipo": "ConsumivelAntidoto",
         "cura": 100
     }
 ]

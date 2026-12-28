@@ -6,7 +6,7 @@ namespace rpgNpc;
 
 public class Npc : Pessoa
 {
-    public Missao? Missao {get; private set;}
+    public IdMissao? Missao {get; private set;}
     public Dialogo Dialogo {get; private set;}
     public bool ConversouTudo {get; private set;} = false;
     public bool DisseQuemEra {get; private set;} = false;
@@ -15,7 +15,7 @@ public class Npc : Pessoa
     public bool AceitouMissao {get; private set;} = false;
     public bool MissaoJaFoiConcluida {get; private set;} = false;
 
-    public Npc(string nome, int vidamaxima, int vida, int ataque, int defesa, int agilidade, string? descricaofisica, Missao? missao, Dialogo dialogo) : base(vidamaxima, vida, ataque, defesa, agilidade, descricaofisica, nome)
+    public Npc(string nome, int vidamaxima, int vida, int ataque, int defesa, int agilidade, string? descricaofisica, IdMissao? missao, Dialogo dialogo) : base(vidamaxima, vida, ataque, defesa, agilidade, descricaofisica, nome)
     {
         this.Missao = missao;
         this.Dialogo = dialogo;
