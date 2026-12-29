@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using rpgChave;
 using rpgTipoChave;
 
@@ -21,10 +22,10 @@ public static class CatalogoChaves
         string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "chaves.json");
         string texto = File.ReadAllText(path);
 
-        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() }  };
         var lista = JsonSerializer.Deserialize<List<ChavesDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(chave => chave.Id);
+        return lista.ToDictionary(chave => chave.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static Chave Criar(string id)

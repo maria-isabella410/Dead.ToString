@@ -15,7 +15,7 @@ public class ZombiesDados
     public string Descricao_Fisica {get; set;} = "";
     public TipoZombie Classe {get; set;}
     public string Tipo {get; set;} = "";
-    public List<string> Descricoes_Ataque {get; set;} = null!;
+    public List<string> Descricoes_Ataque {get; set;} = new();
 }
 
 public static class CatalogoZombies
@@ -30,7 +30,7 @@ public static class CatalogoZombies
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
         var lista = JsonSerializer.Deserialize<List<ZombiesDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(zombie => zombie.Id);
+        return lista.ToDictionary(zombie => zombie.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static Zombie Criar(string id)

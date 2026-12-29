@@ -13,8 +13,8 @@ public class NpcsDados
     public int Vida {get; set;}
     public int Defesa {get; set;}
     public string Descricao_Fisica {get; set;} = "";
-    public Missao? Missao {get; set;} = null;
-    public Dialogo Dialogo {get; set;} = null!;
+    public IdMissao? Missao {get; set;} = null;
+    public DialogoDados? Dialogo {get; set;} = null!;
 }
 
 public static class CatalogoNpcs
@@ -29,13 +29,33 @@ public static class CatalogoNpcs
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
         var lista = JsonSerializer.Deserialize<List<NpcsDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(npc => npc.Id);
+        return lista.ToDictionary(npc => npc.Id, StringComparer.OrdinalIgnoreCase);
+    }
+    public static NpcsDados ObterDados(string id)
+    {
+        if (!_dados.TryGetValue(id, out var npc))
+            throw new InvalidOperationException($"Npc '{id}' não existe em npcs.json");
+
+        return npc;
     }
 
     public static Npc Criar(string id)
     {
-        if(!_dados.TryGetValue(id, out var npc)) throw new InvalidOperationException($"Npc '{id}' não existe em npcs.json");
+        var npc = ObterDados(id);
 
-        return new Npc(npc.Nome, npc.Vida, npc.Vida, 0, npc.Defesa, 0, npc.Descricao_Fisica, npc.Missao, npc.Dialogo);
+        Missao? missao = null;
+
+        if(npc.Missao.HasValue) missao = CatalogoMissoes.Criar(npc.Missao.Value);
+
+        var d = npc.Dialogo;
+
+        if(d is not null)
+        {
+           var dialogo = new Dialogo(d.Saudacao, d.Cumprimento, d.Introducao, d.Historia, d.HistoriaContinuacao, d.Missao, d.DespedidaMissaoAceitada, d.DespedidaMissaoRecusada, d.AgradecimentoMissao, d.MissaoConcluida); 
+
+           return new Npc(npc.Nome, npc.Vida, npc.Vida, 0, npc.Defesa, 0, npc.Descricao_Fisica, missao, dialogo);
+        }
+    
+        return new Npc(npc.Nome, npc.Vida, npc.Vida, 0, npc.Defesa, 0, npc.Descricao_Fisica, missao, null);
     }
 }

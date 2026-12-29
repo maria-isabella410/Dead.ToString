@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using rpgMunicao;
 using rpgTipoMunicao;
 
@@ -22,10 +23,10 @@ public static class CatalogoMunicoes
         string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "municoes.json");
         string texto = File.ReadAllText(path);
 
-        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() }  };
         var lista = JsonSerializer.Deserialize<List<MunicoesDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(municao => municao.Id);
+        return lista.ToDictionary(municao => municao.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static Municao Criar(string id)

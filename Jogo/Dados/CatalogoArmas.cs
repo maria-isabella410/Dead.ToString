@@ -1,5 +1,5 @@
-using System.Dynamic;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using rpgArma;
 using rpgTipoArma;
 using rpgTipoMunicao;
@@ -15,7 +15,7 @@ public class ArmasDados
     public TipoArma Tipo {get; set;}
     public TipoMunicao? Tipo_Municao {get; set;}
     public int? Capacidade_Municao {get; set;}
-    public List<string> Descricoes_Ataque = new List<string>();
+    public List<string> Descricoes_Ataque {get; set;} = new();
 }
 
 public static class CatalogoArmas
@@ -27,16 +27,16 @@ public static class CatalogoArmas
         string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "armas.json");
         string texto = File.ReadAllText(path);
 
-        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() }  };
         var lista = JsonSerializer.Deserialize<List<ArmasDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(arma => arma.Id);
+        return lista.ToDictionary(arma => arma.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static Arma Criar(string id)
     {
         if(!_dados.TryGetValue(id, out var arma)) throw new InvalidOperationException($"Arma '{id}' não existe em armas.json");
 
-        return new Arma(arma.Nome, arma.Descricao, arma.Dano, arma.Tipo, arma.Tipo_Municao, arma.Capacidade_Municao, arma.Capacidade_Municao, arma.Descricoes_Ataque, null);
+        return new Arma(arma.Nome, $"{arma.Descricao} ({arma.Dano} de dano)", arma.Dano, arma.Tipo, arma.Tipo_Municao, arma.Capacidade_Municao, arma.Capacidade_Municao, arma.Descricoes_Ataque, null);
     }
 }

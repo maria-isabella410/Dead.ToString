@@ -25,7 +25,7 @@
         "chave_necessaria": "chave_area_experimentos_laboratorio"
     },
     {
-        "id": "porta_da_casa_abandonada",
+        "id": "porta_casa_abandonada",
         "local_pertencente": "casa_abandonada",
         "item_necessario": "pe_de_cabra"
     }                    

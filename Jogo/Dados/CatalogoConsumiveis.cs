@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using rpgConsumivel;
 using rpgTipoItem;
 
@@ -22,10 +23,10 @@ public static class CatalogoConsumiveis
         string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "consumiveis.json");
         string texto = File.ReadAllText(path);
 
-        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() }  };
         var lista = JsonSerializer.Deserialize<List<ConsumivelDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(consumivel => consumivel.Id);
+        return lista.ToDictionary(consumivel => consumivel.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static Consumivel Criar(string id)

@@ -148,7 +148,7 @@ public class Navegacao
                     destino.MarcarPortaAberta();
                     abriu = true;
 
-                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}.");
+                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}. Porém, no processo a ferramenta quebrou.");
 
                     _jogador.Inventario.DescartarItem(item);
 

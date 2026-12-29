@@ -221,6 +221,13 @@ public class Combate
                         break;
                     }
 
+                    if(_jogador.ArmaEquipada.Tipo == rpgTipoArma.TipoArma.Faca)
+                    {
+                        Console.WriteLine("Não é possível mirar usando uma faca!\n");
+
+                        break;
+                    }
+
                     if (_mirando)
                     {
                         Console.WriteLine("Você já está mirando!\n");

@@ -22,7 +22,7 @@
     },
     {
         "id": "agua",
-        "nome": "Garrada de Água",
+        "nome": "Garrafa de Água",
         "descricao": "Mata sua sede.",
         "tipo": "ConsumivelGeral",
         "cura": 8
@@ -32,7 +32,7 @@
         "nome": "Comida Enlatada",
         "descricao": "Uma comida feita para durar bastante.",
         "tipo": "ConsumivelGeral",
-        "cura": 150
+        "cura": 15
     },
     {
         "id": "antidoto",

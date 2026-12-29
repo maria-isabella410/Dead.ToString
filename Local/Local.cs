@@ -1,3 +1,4 @@
+using System.Collections;
 using rpgItem;
 using rpgNpc;
 using rpgPorta;
@@ -37,7 +38,7 @@ public class Local
     {
         this.FoiVisitado = true;
     }
-    public void AdicionarPortaTrancada(Porta porta)
+    public void AdicionarPorta(Porta porta)
     {
         this.PortaTrancada = porta;
     }
@@ -60,5 +61,23 @@ public class Local
     public void AdicionarSala(Sala sala)
     {
         Salas.Add(sala);
+    }
+    public void AdicionarSaida(string direcao, Local destino)
+    {
+        switch (direcao.ToLower())
+        {
+            case "norte":
+                this.Norte = destino;
+                break;
+            case "sul":
+                this.Sul = destino;
+                break;
+            case "leste":
+                this.Leste = destino;
+                break;
+            case "oeste":
+                this.Oeste = destino;
+                break;
+        }
     }
 }

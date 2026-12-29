@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using rpgItem;
 using rpgTipoItem;
 
@@ -21,10 +22,10 @@ public static class CatalogoItensEspeciais
         string path = Path.Combine(AppContext.BaseDirectory, "Conteudo", "itens_especiais.json");
         string texto = File.ReadAllText(path);
 
-        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() }  };
         var lista = JsonSerializer.Deserialize<List<ItensEspeciaisDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(item => item.Id);
+        return lista.ToDictionary(item => item.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static Item Criar(string id)

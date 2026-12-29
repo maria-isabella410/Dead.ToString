@@ -1,6 +1,6 @@
 [
     {
-        "id": "mapa",
+        "id": "mapa_cidade",
         "nome": "Mapa da cidade",
         "descricao": "Explorar a cidade se torna uma tarefa mais fácil. (Não ocupa espaço no inventário)",
         "tipo": "Mapa"
@@ -27,7 +27,7 @@
         "id": "diario",
         "nome": "Diário do Mark",
         "descricao": "Onde o parceiro do cientista Freddie escreveu todas as descobertas sobre o vírus.",
-        "tipo": "",
+        "tipo": "Diario",
         "texto_diario": "=== CADERNO DE CAMPO — MARK ===\n\nDia 14 — O vazamento pela rede de esgoto saiu completamente do controle.\nO componente de reanimação que testávamos nas cobaias não foi projetado para se espalhar desse jeito, e agora o pânico está em todo lugar:\no hospital entrou em colapso, a delegacia caiu e até quem tentou se abrigar perdeu a cabeça com o passar dos dias.\n\nFreddie acha que basta isolar a fórmula de reversão, mas ele pulou a parte mais crítica dos testes.\nSem o equilíbrio exato entre o agente neutralizador e o catalisador — anotado apenas nas minhas últimas medições — a mistura perde estabilidade e não reverte os efeitos.\n\nDeixei o passo a passo completo e as proporções exatas no fim deste caderno. Quem tiver isso em mãos sabe exatamente como montar o antídoto sem errar a mão.\n"
     },
     {

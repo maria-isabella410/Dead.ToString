@@ -10,8 +10,8 @@ public class MissoesDados
     public IdMissao Id {get; set;}
     public string Nome {get; set;} = "";
     public string Descricao {get; set;} = "";
-    public Item? Item_Necessario {get; set;}
-    public Item? Recompensa {get; set;}
+    public string? Item_Necessario {get; set;}
+    public string? Recompensa {get; set;}
 }
 
 public static class CatalogoMissoes
@@ -33,6 +33,34 @@ public static class CatalogoMissoes
     {
         if(!_dados.TryGetValue(id, out var missao)) throw new InvalidOperationException($"Missão '{id}' não existe em missoes.json");
 
-        return new Missao(missao.Id, missao.Nome, missao.Descricao, missao.Item_Necessario, missao.Recompensa);
+        Item? itemNecessario = null;
+
+        if(!string.IsNullOrWhiteSpace(missao.Item_Necessario)) itemNecessario = CriarItem(missao.Item_Necessario);
+
+        Item? recompensa = null;
+
+        if(!string.IsNullOrWhiteSpace(missao.Recompensa)) recompensa = CriarItem(missao.Recompensa);
+
+        return new Missao(missao.Id, missao.Nome, missao.Descricao, itemNecessario, recompensa);
     }
+
+    private static Item CriarItem(string id)
+    {
+        try { return CatalogoConsumiveis.Criar(id); }
+        catch (InvalidOperationException) { }
+
+        try { return CatalogoItensEspeciais.Criar(id); }
+        catch (InvalidOperationException) { }
+
+        try { return CatalogoChaves.Criar(id); }
+        catch (InvalidOperationException) { }
+
+        try { return CatalogoArmas.Criar(id); }
+        catch (InvalidOperationException) { }
+
+        try { return CatalogoMunicoes.Criar(id); }
+        catch (InvalidOperationException) { }
+
+        throw new InvalidOperationException($"Item '{id}' não foi encontrado em nenhum catálogo.");
+    }   
 }

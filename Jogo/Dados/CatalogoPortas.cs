@@ -29,23 +29,28 @@ public static class CatalogoPortas
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         var lista = JsonSerializer.Deserialize<List<PortasDados>>(texto, options) ?? new();
 
-        return lista.ToDictionary(porta => porta.Id);
+        return lista.ToDictionary(porta => porta.Id, StringComparer.OrdinalIgnoreCase);
     }
 
     public static PortasDados ObterDados(string id)
     {
-        if (!_dados.TryGetValue(id, out var dados))
-            throw new InvalidOperationException($"Porta '{id}' não existe em portas.json");
+        if (!_dados.TryGetValue(id, out var dados)) throw new InvalidOperationException($"Porta '{id}' não existe em portas.json");
 
         return dados;
     }
 
-    public static Porta Criar(string id, Local? localPertencente = null, Sala? salaPertencente = null, Chave? chaveNecessaria = null, Item? itemNecessario = null)
+    public static Porta Criar(string id, Local? localPertencente, Sala? salaPertencente)
     {
-        _ = ObterDados(id);
+        var dados = ObterDados(id);
 
-        return new Porta(localPertencente, salaPertencente, chaveNecessaria, itemNecessario);
+        Chave? chave = null;
+
+        if(!string.IsNullOrWhiteSpace(dados.Chave_Necessaria)) chave = CatalogoChaves.Criar(dados.Chave_Necessaria);
+
+        Item? item = null;
+
+        if(!string.IsNullOrWhiteSpace(dados.Item_Necessario)) item = CatalogoItensEspeciais.Criar(dados.Item_Necessario);
+
+        return new Porta(localPertencente, salaPertencente, chave, item);
     }
 }
-
-//FALTA ARRUMAR
