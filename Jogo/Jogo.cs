@@ -35,12 +35,17 @@ public class Jogo
 
         while (true)
         {
+            var corAnterior = Console.ForegroundColor;
+            Console.ForegroundColor = ConsoleColor.Cyan;
+
             Console.Write("--> ");
             nomeJogador = Console.ReadLine() ?? "";
 
+            Console.ForegroundColor = corAnterior;
+
             if (string.IsNullOrWhiteSpace(nomeJogador))
             {
-                Console.WriteLine("\nO nome não pode estar vazio! Tente novamente.\n");
+                CorConsole.EscreverLinha("\nO nome não pode estar vazio! Tente novamente.\n", ConsoleColor.Red);
                 continue;
             }
 
@@ -57,7 +62,7 @@ public class Jogo
 
             if(nomeValido) break;
 
-            Console.WriteLine("\nNome inválido! Utilize apenas letras (sem números ou símbolos). Tente novamente.\n");
+            CorConsole.EscreverLinha("\nNome inválido! Utilize apenas letras (sem números ou símbolos). Tente novamente.\n", ConsoleColor.Red);
         }
 
         Jogador = new Jogador(70, 70, 15, 10, 25, null, nomeJogador, Mapa.ruaPrincipal, null);
@@ -126,13 +131,13 @@ public class Jogo
 
     public void Introducao(Jogador Jogador)
     {       
-        Console.WriteLine("\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = ="); 
+        CorConsole.EscreverLinha("\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =", ConsoleColor.DarkGray); 
         Console.WriteLine("\nO mundo como conhecíamos acabou...");
         Console.WriteLine("Mortos-vivos tomaram as ruas da cidade, devorando todas as pessoas que encontravam!");
         Console.WriteLine("Algumas pessoas conseguiram escapar e se esconderam em abrigos improvisados, mas os recursos são escassos e as ruas são perigosas...");
         Console.WriteLine($"Você, {Jogador.Nome}, é uma dessas pessoas. Você sobreviveu até aqui, porém, mais do que sobreviver, você quer descobrir o que causou tudo isso e como resolver!");
         Console.WriteLine("Busque recursos, ajude outros sobreviventes, encontre respostas e, claro, sobreviva.");
-        Console.WriteLine("\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =");
+        CorConsole.EscreverLinha("\n= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =", ConsoleColor.DarkGray); 
 
         Mapa.MostrarLocalAtual(Jogador);
     }
@@ -140,10 +145,10 @@ public class Jogo
     {
         if (!Jogador.EstaVivo())
         {
-            Console.WriteLine("Você não sobreviveu...\n");
-            Console.WriteLine("- - - - - - - -\n");
-            Console.WriteLine("[ GAME OVER ]\n");
-            Console.WriteLine("- - - - - - - -\n");
+            CorConsole.EscreverLinha("Você não sobreviveu...\n", ConsoleColor.Red);
+            CorConsole.EscreverLinha("- - - - - - - -\n", ConsoleColor.Red);
+            CorConsole.EscreverLinha("[ GAME OVER ]\n", ConsoleColor.Red);
+            CorConsole.EscreverLinha("- - - - - - - -\n", ConsoleColor.Red);            
         }
         else if(Jogador.MatouBoss && Jogador.TomouAntidoto)
         {
@@ -162,6 +167,6 @@ public class Jogo
         
         statusFinal.MostrarStatus();
 
-        Console.WriteLine("\n[ Obrigada por jogar Dead.ToString!! ]\n\n[ Jogo finalizado... ]\n");
+        CorConsole.EscreverLinha("\n[ Obrigada por jogar Dead.ToString!! ]\n\n[ Jogo finalizado... ]\n", ConsoleColor.Magenta);
     }
 }

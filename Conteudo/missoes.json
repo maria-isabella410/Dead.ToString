@@ -16,7 +16,7 @@
     {
         "id": "MissaoPadre",
         "nome": "'Billy está desaparecido'",
-        "descricao": "Encontre o cachorrinho do padre John e tragâ-o bem. Se conseguir fazer isso, será recompensando com um dos suprimentos que o padre tem guardado.",
+        "descricao": "Encontre o cachorrinho do padre John e tragâ-o bem. Se conseguir fazer isso, será recompensado com um dos suprimentos que o padre tem guardado.",
         "recompensa": "comida"
     },    
     {

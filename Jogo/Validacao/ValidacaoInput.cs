@@ -26,14 +26,14 @@ public class ValidacaoInput
 
             if(!ValidarInputInt(input))
             {
-                Console.WriteLine("Entrada inválida! Digite apenas números.");
+                CorConsole.EscreverLinha("Entrada inválida! Digite apenas números.", ConsoleColor.Red);
                 continue;
             }
             int opcaoCorreta = TransformarEmInt(input);
 
             if(!ValidarOpcaoEscolhida(opcaoCorreta, qtdOpcoes))
             {
-                Console.WriteLine($"Opção inválida! Escolha um número entre 0 e {qtdOpcoes}.");
+                CorConsole.EscreverLinha($"Opção inválida! Escolha um número entre 0 e {qtdOpcoes}.", ConsoleColor.Red);
                 continue;
             }
             

@@ -54,36 +54,82 @@ public class Mapa
 
         return local;
     }
-    public void MostrarMapa()
+
+    // como o mapa deve ficar:
+    //
+    //                        Floresta
+    //                           │
+    //                           │
+    //                        Igreja
+    //                           │
+    //                           │
+    //                 Rua Principal
+    //                 /     │      \
+    //                /      │       \
+    //         Mercado   Delegacia   Escola
+    //            │          │          │
+    //            │      Posto de       │
+    //            │      Gasolina       │
+    //            │          │          │
+    //     Casa Abandonada   │     Biblioteca
+    //            │          │          │
+    //            └────── Hospital ─────┘
+    //                       │
+    //                       │
+    //                  Laboratório
+    public void MostrarMapa(Jogador jogador)
     {
-        Console.WriteLine(@"
-                           Floresta
-                              │
-                              │
-                           Igreja
-                              │
-                              │
-                    Rua Principal
-                    /     │      \
-                   /      │       \
-            Mercado   Delegacia   Escola
-               │          │          │
-               │      Posto de       │
-               │      Gasolina       │
-               │          │          │
-        Casa Abandonada   │     Biblioteca
-               │          │          │
-               └────── Hospital ─────┘
-                          │
-                          │
-                     Laboratório
-        ");
-    }
+        void EscreverLocal(Local local, string texto)
+        {
+            if (jogador.LocalAtual == local)
+            {
+                CorConsole.Escrever(texto, ConsoleColor.Cyan);
+            }
+            else
+            {
+                Console.Write(texto);
+            }
+        }
+
+        Console.WriteLine();
+        Console.Write("                           "); EscreverLocal(floresta, "Floresta"); Console.WriteLine();
+        Console.WriteLine("                              │");
+        Console.WriteLine("                              │");
+        Console.Write("                           "); EscreverLocal(igreja, "Igreja"); Console.WriteLine();
+        Console.WriteLine("                              │");
+        Console.WriteLine("                              │");
+        Console.Write("                    "); EscreverLocal(ruaPrincipal, "Rua Principal"); Console.WriteLine();
+        Console.WriteLine("                    /     │      \\");
+        Console.WriteLine("                   /      │       \\");
+        Console.Write("            "); EscreverLocal(mercado, "Mercado");
+        Console.Write("   "); EscreverLocal(delegacia, "Delegacia");
+        Console.Write("   "); EscreverLocal(escola, "Escola"); Console.WriteLine();
+        Console.WriteLine("               │          │          │");
+        Console.Write("               │      "); EscreverLocal(postoDeGasolina, "Posto de"); Console.WriteLine("       │");
+        Console.Write("               │      "); EscreverLocal(postoDeGasolina, "Gasolina"); Console.WriteLine("       │");
+        Console.WriteLine("               │          │          │");
+        Console.Write("        "); EscreverLocal(casaAbandonada, "Casa Abandonada");
+        Console.Write("   │     "); EscreverLocal(biblioteca, "Biblioteca"); Console.WriteLine();
+        Console.WriteLine("               │          │          │");
+        Console.Write("               └────── "); EscreverLocal(hospital, "Hospital"); Console.WriteLine(" ─────┘");
+        Console.WriteLine("                          │");
+        Console.WriteLine("                          │");
+        Console.Write("                     "); EscreverLocal(laboratorio, "Laboratório"); Console.WriteLine();
+        Console.WriteLine();
+
+        if (jogador.LocalAtual != null)
+        {
+            CorConsole.Escrever("● Local atual: ", ConsoleColor.Cyan);
+            Console.WriteLine(jogador.LocalAtual.Nome);
+            Console.WriteLine();
+        }
+    }  
     public void MostrarLocalAtual(Jogador jogador)
     {
         if (jogador.LocalAtual == null) return;
 
-        Console.WriteLine($"\nAtualmente, você está em:\n\n[ {jogador.LocalAtual.Nome} ]\n");
+        Console.WriteLine("\nAtualmente, você está em:\n");
+        CorConsole.EscreverLinha($"[ {jogador.LocalAtual.Nome} ]\n", ConsoleColor.Cyan);
         Console.WriteLine($"— {jogador.LocalAtual.Descricao} —\n");
     }
     public void AdicionarLootNoLocal(Item item, Local local)

@@ -77,11 +77,19 @@ public class InteracaoInventario
     }
     public bool AbrirInventario()
     {
+        ConsoleColor corInventario = _jogador.Inventario.EspacosOcupados == _jogador.Inventario.Capacidade ? ConsoleColor.Red : ConsoleColor.Cyan;
+
+        ConsoleColor corHp = Console.ForegroundColor;
+
+        if(_jogador.Vida <= _jogador.VidaMaxima * 0.3) corHp = ConsoleColor.Red;
+        else if(_jogador.Vida <= _jogador.VidaMaxima * 0.5) corHp = ConsoleColor.Yellow;
+        else corHp = ConsoleColor.Green;
+
         while (true)
         {   
             var itens = _jogador.Inventario.ListarItens(); 
 
-            Console.WriteLine($"Inventário: [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n");
+            CorConsole.EscreverLinha($"Inventário: [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n", corInventario);
 
             if(itens.Count == 0)
             {
@@ -166,7 +174,7 @@ public class InteracaoInventario
                         Console.WriteLine("Sua vida está cheia, mas você ainda pode usar o antidoto.\n");
                     }
 
-                    Console.WriteLine($"Vida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
+                    CorConsole.EscreverLinha($"Vida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n", corHp);
 
                     for(int i = 0; i < consumiveis.Count; i++)
                     {
@@ -202,9 +210,12 @@ public class InteracaoInventario
                         _jogador.AumentarVidaMaxima(30);
                         _jogador.MaximizarVida();
 
-                        Console.WriteLine("Você injeta o antídoto. Um calor percorre seu corpo, a febre some e você sente que agora é imune.");
-                        Console.WriteLine($"\nVida máxima: [{vidaMaximaAnterior}] -> [{_jogador.VidaMaxima}]");
-                        Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
+                        // Console.WriteLine("Você injeta o antídoto. Um calor percorre seu corpo, a febre some e você sente que agora é imune.");
+                        // Console.WriteLine($"\nVida máxima: [{vidaMaximaAnterior}] -> [{_jogador.VidaMaxima}]");
+                        // Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
+                        CorConsole.EscreverLinha("Você injeta o antídoto. Um calor percorre seu corpo, a febre some e você sente que agora é imune.", ConsoleColor.Cyan);
+                        CorConsole.EscreverLinha($"\nVida máxima: [{vidaMaximaAnterior}] -> [{_jogador.VidaMaxima}]", ConsoleColor.Cyan);
+                        CorConsole.EscreverLinha($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n", ConsoleColor.Cyan);                        
 
                         _jogador.Inventario.DescartarItem(antidoto);
 
@@ -214,8 +225,9 @@ public class InteracaoInventario
                     int vidaRecuperada = _jogador.SeCurar(consumivelEscolhido);
                     _jogador.Inventario.DescartarItem(consumivelEscolhido);
 
-                    Console.WriteLine($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)");
-                    Console.WriteLine($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n");
+                    // Console.WriteLine($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)");
+                    CorConsole.EscreverLinha($"Você consumiu: {consumivelEscolhido.Nome} (+{vidaRecuperada} HP!)", ConsoleColor.Green);
+                    CorConsole.EscreverLinha($"\nVida atual: [{_jogador.Vida} / {_jogador.VidaMaxima}]\n", ConsoleColor.Green);
 
                     return true;
                 case OpcoesInventario.DescartarItem:
@@ -243,15 +255,16 @@ public class InteracaoInventario
 
                     if (ehItemImportante)
                     {
-                        Console.WriteLine("Esse item é importante demais para ser descartado.\n");
+                        // Console.WriteLine("Esse item é importante demais para ser descartado.\n");
+                        CorConsole.EscreverLinha("Esse item é importante demais para ser descartado.\n", ConsoleColor.Yellow);
                         break;
                     }
 
                     _jogador.Inventario.DescartarItem(item);
 
-                    Console.WriteLine($"O item {item.Nome} foi descartado!");
+                    CorConsole.EscreverLinha($"O item {item.Nome} foi descartado!", ConsoleColor.Yellow);
                     
-                    Console.WriteLine($"\nInventário: [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n");
+                    CorConsole.EscreverLinha($"\nInventário: [{_jogador.Inventario.EspacosOcupados} / {_jogador.Inventario.Capacidade}]\n", corInventario);
 
                     return false;
                 case OpcoesInventario.EquiparArma:

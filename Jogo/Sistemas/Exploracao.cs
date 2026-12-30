@@ -144,7 +144,7 @@ public class Exploracao
 
                 if(conseguiuGuardar)
                 {
-                    Console.WriteLine($"Você coletou o item: {itensLocal[escolhaItemColetar - 1].Nome}\n");
+                    CorConsole.EscreverLinha($"Você coletou o item: {itensLocal[escolhaItemColetar - 1].Nome}\n", ConsoleColor.Green);
 
                     itensLocal.RemoveAt(escolhaItemColetar - 1);
 
@@ -181,7 +181,7 @@ public class Exploracao
                 var zombieNoLocal = zombiesLocal[0];
                 bool ehChefe = zombieNoLocal.ClasseZombie == TipoZombie.Final;
                 
-                Console.WriteLine(zombiesLocal.Count == 1 ? "Há 1 zombie aqui.\n" : $"Há {zombiesLocal.Count} zombies aqui.\n");
+                CorConsole.EscreverLinha(zombiesLocal.Count == 1 ? "Há 1 zombie aqui.\n" : $"Há {zombiesLocal.Count} zombies aqui.\n", ConsoleColor.Yellow);
 
                 bool emboscada = HouveEmboscada(zombieNoLocal);
 
@@ -205,7 +205,7 @@ public class Exploracao
                 }
                 else
                 {
-                    Console.WriteLine("[ EMBOSCADA! ]\n");
+                    CorConsole.EscreverLinha("[ EMBOSCADA! ]\n", ConsoleColor.Red);
                     Console.WriteLine(zombieNoLocal.DescricaoFisica);
                 }
 

@@ -26,7 +26,8 @@ public class MetodosDialogo
     }
     public bool DialogoComCachorro()
     {
-        Console.WriteLine("Cachorro:\n— Auau!!");
+        CorConsole.EscreverLinhaNpc("Cachorro:");
+        Console.WriteLine("\n— Auau!!");
 
         Console.WriteLine("\n[1] Pegar Billy no colo");
         Console.WriteLine("[0] Voltar");
@@ -47,7 +48,7 @@ public class MetodosDialogo
 
         if (npc.MissaoJaFoiConcluida && npc.Dialogo.MissaoConcluida != null)
         {
-            Console.WriteLine($"{npc.Nome}: ");
+            CorConsole.EscreverLinhaNpc($"{npc.Nome}: ");
             Console.WriteLine($"— {npc.Dialogo.MissaoConcluida}");
 
             Console.WriteLine("\n[0] Voltar");
@@ -59,7 +60,7 @@ public class MetodosDialogo
 
         bool ehCrianca = string.Equals(npc.Nome, CatalogoNpcs.ObterDados("crianca").Nome, StringComparison.OrdinalIgnoreCase);
 
-        Console.WriteLine(npc.DisseQuemEra ? npc.Nome : "Pessoa desconhecida: ");
+        CorConsole.EscreverLinhaNpc(npc.DisseQuemEra ? $"{npc.Nome}:" : "Pessoa desconhecida: ");
         Console.Write(npc.DisseQuemEra ? "— Ah, é você de novo!" : $"— {npc.Dialogo.Saudacao}");
 
         bool encerrarConversa = false;
@@ -148,8 +149,10 @@ public class MetodosDialogo
 
                 acoesDisponiveis.Add(() => 
                 {
-                    Console.WriteLine($"{_jogador.Nome}:\n— Estou trabalhando no que você pediu.");
-                    Console.Write($"\n{npc.Nome}:\n— Ok, estou esperando...");
+                    CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
+                    Console.WriteLine("\n— Estou trabalhando no que você pediu.");
+                    CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
+                    Console.Write("\n— Ok, estou esperando...");
                 });
 
                 indice++;
@@ -161,8 +164,10 @@ public class MetodosDialogo
 
                 acoesDisponiveis.Add(() => 
                 {
-                    Console.WriteLine($"{_jogador.Nome}:\n— Desculpe, não posso mais te ajudar.");
-                    Console.Write($"\n{npc.Nome}:\n— Ah, certo...");
+                    CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
+                    Console.WriteLine("\n— Desculpe, não posso mais te ajudar.");
+                    CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
+                    Console.Write("\n— Ah, certo...");                    
 
                     npc.CancelouMissao();
 
@@ -186,7 +191,8 @@ public class MetodosDialogo
 
                 acoesDisponiveis.Add(() =>
                 {
-                    Console.WriteLine($"{_jogador.Nome}:\n— Conclui o que eu estava fazendo.");
+                    CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
+                    Console.WriteLine("\n— Conclui o que eu estava fazendo.");
 
                     bool ehPossivelAtualizarMissao = gerenciadorMissoes.AtualizarMissao();
 
@@ -194,7 +200,8 @@ public class MetodosDialogo
                     {
                         if (npc.Dialogo.AgradecimentoMissao != null && ehPossivelAtualizarMissao)
                         {
-                            Console.WriteLine($"\n{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", _jogador.Nome)}");
+                            CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
+                            Console.WriteLine($"\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", _jogador.Nome)}");
                         }
                         if (npc.Missao?.Id == IdMissao.MissaoPolicial)
                         {
@@ -204,7 +211,7 @@ public class MetodosDialogo
                             {
                                 salaArmas.PortaTrancada.MarcarPortaAberta();
 
-                                Console.WriteLine("\nA porta da Sala de armas agora está aberta!");
+                                CorConsole.EscreverLinha("\nA porta da Sala de armas agora está aberta!", ConsoleColor.Green);
                             }
                         }
 
@@ -245,10 +252,10 @@ public class MetodosDialogo
     {
         if (npc.Dialogo is null) return false;
 
-        Console.WriteLine($"{_jogador.Nome}:");
+        CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
         Console.WriteLine(ehCrianca ? "— Calma! Quem é você?" : "— Quem é você?");
 
-        Console.WriteLine("\nPessoa desconhecida:");
+        CorConsole.EscreverLinhaNpc("\nPessoa desconhecida:");
         Console.WriteLine($"— {npc.Dialogo.Cumprimento}");
 
         Console.WriteLine("\n[1] Me chamo...");
@@ -261,12 +268,12 @@ public class MetodosDialogo
             return false;
         }
         
-        Console.WriteLine($"{_jogador.Nome}:");
+        CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
         Console.WriteLine($"— Me chamo {_jogador.Nome}.");
 
         if(npc.Dialogo.Introducao != null)
         {
-            Console.WriteLine("\n" + npc.Nome);
+            CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
             Console.Write("— " + npc.Dialogo.Introducao.Replace("{nome}", _jogador.Nome ));
         }
 
@@ -278,10 +285,10 @@ public class MetodosDialogo
 
         if(npc.Dialogo.Historia == null) return;
 
-        Console.WriteLine($"{_jogador.Nome}:");
+        CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
         Console.WriteLine(JaPerguntado ? "— Pode me lembrar o que aconteceu?" : "— O que aconteceu?");
 
-        Console.WriteLine("\n" + npc.Nome);
+        CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
         Console.Write("— " + npc.Dialogo.Historia);
 
         if(npc.Dialogo.HistoriaContinuacao != null)
@@ -293,10 +300,10 @@ public class MetodosDialogo
 
             if(escolhaResponderConfianca == 0) return;
 
-            Console.WriteLine($"{_jogador.Nome}:");
+            CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
             Console.WriteLine("— Não sei se confio no que você diz.");
 
-            Console.WriteLine("\n" + npc.Nome);
+            CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
             Console.WriteLine("— " + npc.Dialogo.HistoriaContinuacao);         
         }
     }
@@ -307,10 +314,10 @@ public class MetodosDialogo
 
         if(npc.Dialogo.Missao == null) return false;
 
-        Console.WriteLine($"{_jogador.Nome}:");
+        CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
         Console.WriteLine(JaPerguntado ? "— Do que você precisa mesmo?" : "— Precisa de ajuda?");       
 
-        Console.WriteLine("\n" + npc.Nome);
+        CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
         Console.WriteLine("— " + npc.Dialogo.Missao);
 
         Console.WriteLine("\n[1] Certo, posso ajudar.");
@@ -337,23 +344,23 @@ public class MetodosDialogo
                 
         if(!ehCrianca && _jogador.MissaoAtual != null)
         {
-            Console.WriteLine("[ Você não pode aceitar outra missão enquanto a atual ainda não foi concluída ]\n");
+            CorConsole.EscreverLinha("[ Você não pode aceitar outra missão enquanto a atual ainda não foi concluída ]\n", ConsoleColor.Red);
 
-            Console.WriteLine($"{_jogador.Nome}:");
+            CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
             Console.WriteLine("— No momento, estou cuidando de outra coisa, então não posso ajudar.");
 
-            Console.WriteLine($"\n{npc.Nome}:");
+            CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
             Console.WriteLine("— Ah, entendo...");
 
             return false;
         }
 
-        Console.WriteLine($"{_jogador.Nome}:");
+        CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
         Console.WriteLine("— Certo, posso ajudar.");
 
         if(npc.Dialogo.DespedidaMissaoAceitada != null)
         {
-            Console.WriteLine("\n" + npc.Nome);
+            CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
             Console.Write("— " + npc.Dialogo.DespedidaMissaoAceitada.Replace("{nome}", _jogador.Nome));
         }
         
@@ -382,10 +389,10 @@ public class MetodosDialogo
     {
         if (npc.Dialogo is null) return false;
 
-        Console.WriteLine($"{_jogador.Nome}:");
+        CorConsole.EscreverLinhaJogador($"{_jogador.Nome}:");
         Console.WriteLine("— Desculpa, não posso ajudar.");
 
-        Console.WriteLine("\n" + npc.Nome);
+        CorConsole.EscreverLinhaNpc($"\n{npc.Nome}:");
         Console.Write("— " + npc.Dialogo.DespedidaMissaoRecusada);  
 
         return true;

@@ -12,12 +12,19 @@ public class StatusDisplay
     }
     public void MostrarStatus()
     {
+        ConsoleColor corHp = Console.ForegroundColor;
+
+        if(_jogador.Vida <= _jogador.VidaMaxima * 0.3) corHp = ConsoleColor.Red;
+        else if(_jogador.Vida <= _jogador.VidaMaxima * 0.5) corHp = ConsoleColor.Yellow;
+        else corHp = ConsoleColor.White;
+
         string textoMissoesConcluidas = _jogador.MissoesConcluidas.Count == 0 ? "Não há missões concluídas" : string.Join(", ", _jogador.MissoesConcluidas.Select(missao => $"< {missao.NomeDaMissao} >"));
 
-        Console.WriteLine("\n= = = = = = = = = = = = = = = = = = = = = = =\n");
+        CorConsole.EscreverLinha("\n= = = = = = = = = = = = = = = = = = = = = = =\n", ConsoleColor.DarkGray);
         Console.WriteLine($"Jogador: {_jogador.Nome}" );
-        Console.WriteLine($"HP: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
-        Console.WriteLine($"Ataque: {_jogador.Ataque}");
+        Console.Write("HP: ");
+        CorConsole.Escrever($"[{_jogador.Vida} / {_jogador.VidaMaxima}]", corHp);
+        Console.WriteLine($"\nAtaque: {_jogador.Ataque}");
         Console.WriteLine($"Defesa: {_jogador.Defesa}");
         Console.WriteLine($"Agilidade: {_jogador.Agilidade}");
         if(_jogador.MissaoAtual != null)
@@ -33,6 +40,6 @@ public class StatusDisplay
             }
         }
         Console.WriteLine($"Missões concluidas: {textoMissoesConcluidas}");  
-        Console.WriteLine("\n= = = = = = = = = = = = = = = = = = = = = = =\n");
+        CorConsole.EscreverLinha("\n= = = = = = = = = = = = = = = = = = = = = = =\n", ConsoleColor.DarkGray);
     }    
 }

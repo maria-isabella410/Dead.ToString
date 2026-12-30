@@ -36,7 +36,7 @@ public class Navegacao
     }
     public void MostrarDirecoes(Local local)
     {
-        Console.WriteLine($"Para onde deseja ir? (Local atual: {_jogador.LocalAtual.Nome})\n");
+        CorConsole.EscreverLinha($"Para onde deseja ir? (Local atual: {_jogador.LocalAtual.Nome})\n", ConsoleColor.Cyan);
 
         bool temMapa = _jogador.ContemMapa;
 
@@ -74,7 +74,7 @@ public class Navegacao
 
             if (string.IsNullOrEmpty(entrada) || !char.IsLetter(entrada[0]))
                 {
-                    Console.WriteLine("Entrada inválida! Digite apenas letras (sem números ou símbolos).");
+                    CorConsole.EscreverLinha("Entrada inválida! Digite apenas letras (sem números ou símbolos).", ConsoleColor.Red);
                     continue;
                 }
 
@@ -82,7 +82,7 @@ public class Navegacao
 
             if(direcaoEscolhida != 'N' && direcaoEscolhida != 'L' && direcaoEscolhida != 'O' && direcaoEscolhida != 'S' && direcaoEscolhida != 'V')
             {
-                Console.WriteLine("Direção inválida! Digite apenas N, L, O, S ou V.");
+                CorConsole.EscreverLinha("Direção inválida! Digite apenas N, L, O, S ou V.", ConsoleColor.Red);
 
                 continue;
             }
@@ -97,7 +97,7 @@ public class Navegacao
                         return TentarEntrarNoLocal(_jogador.LocalAtual.Norte);
                     }
 
-                    Console.WriteLine("Não há caminho ao Norte.\n");
+                    CorConsole.EscreverLinha("Não há caminho ao Norte.\n", ConsoleColor.Yellow);
 
                     break;
                 case OpcoesDirecao.Leste:
@@ -106,7 +106,7 @@ public class Navegacao
                         return TentarEntrarNoLocal(_jogador.LocalAtual.Leste);
                     }
 
-                    Console.WriteLine("Não há caminho ao Leste.\n");
+                    CorConsole.EscreverLinha("Não há caminho ao Leste.\n", ConsoleColor.Yellow);
 
                     break;                    
                 case OpcoesDirecao.Oeste:
@@ -114,7 +114,7 @@ public class Navegacao
                     {
                         return TentarEntrarNoLocal(_jogador.LocalAtual.Oeste);
                     }
-                    Console.WriteLine("Não há caminho ao Oeste.\n");
+                    CorConsole.EscreverLinha("Não há caminho ao Oeste.\n", ConsoleColor.Yellow);
 
                     break;
                 case OpcoesDirecao.Sul:
@@ -122,11 +122,11 @@ public class Navegacao
                     {
                         return TentarEntrarNoLocal(_jogador.LocalAtual.Sul);
                     }
-                    Console.WriteLine("Não há caminho ao Sul.\n");
+                    CorConsole.EscreverLinha("Não há caminho ao Sul.\n", ConsoleColor.Yellow);
 
                     break;                
                 case OpcoesDirecao.Voltar:
-                    Console.WriteLine("Você decidiu permanecer no local atual.");
+                    Console.WriteLine("Você decidiu permanecer no local atual.\n");
                     return true;
             }
         }
@@ -148,7 +148,7 @@ public class Navegacao
                     destino.MarcarPortaAberta();
                     abriu = true;
 
-                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}. Porém, no processo a ferramenta quebrou.");
+                    CorConsole.EscreverLinha($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}. Porém, no processo a ferramenta quebrou.", ConsoleColor.Green);
 
                     _jogador.Inventario.DescartarItem(item);
 
@@ -158,7 +158,7 @@ public class Navegacao
 
             if (!abriu)
             {
-                Console.WriteLine($"A porta da {destino.Nome} está bloqueada. Você precisa do {portaDoLocal.ItemNecessario.Nome} para abrir.\n\nVocê voltou para o local em que estava anteriormente...\n");
+                CorConsole.EscreverLinha($"A porta da {destino.Nome} está bloqueada. Você precisa do {portaDoLocal.ItemNecessario.Nome} para abrir.\n\nVocê voltou para o local em que estava anteriormente...\n", ConsoleColor.Red);
                 
                 return true;
             }
@@ -170,7 +170,7 @@ public class Navegacao
 
         _jogador.LocalAtual.MarcarLocalVisitado();
 
-        Console.WriteLine($"\nAtualmente, você está em:\n\n[ {_jogador.LocalAtual.Nome} ]\n");
+        CorConsole.EscreverLinha($"\nAtualmente, você está em:\n\n[ {_jogador.LocalAtual.Nome} ]\n", ConsoleColor.Cyan);
         Console.WriteLine($"— {_jogador.LocalAtual.Descricao} —\n");
 
         if (_jogador.LocalAtual.Salas.Count > 0)
@@ -184,7 +184,7 @@ public class Navegacao
     {
         if(_jogador.SalaAtual != null)
         {
-            Console.WriteLine($"Sala atual: [ {_jogador.SalaAtual.Nome} ]");
+            CorConsole.EscreverLinha($"Sala atual: [ {_jogador.SalaAtual.Nome} ]", ConsoleColor.Cyan);
             Console.WriteLine($"— {_jogador.SalaAtual.Descricao} —");
         }
 
@@ -200,7 +200,7 @@ public class Navegacao
 
                 if(sala.PortaTrancada != null && !sala.PortaTrancada.Aberta)
                 {
-                    Console.WriteLine($"[{i + 1}] {sala.Nome} - Trancada");
+                    CorConsole.EscreverLinha($"[{i + 1}] {sala.Nome} - Trancada", ConsoleColor.Red);
                 }
                 else
                 {
@@ -226,13 +226,13 @@ public class Navegacao
 
                 if (ehPortaSalaDeArmas && _jogador.MissaoAtual?.Id == rpgMissao.IdMissao.MissaoPolicial)
                 {
-                    Console.WriteLine("Você não pode abrir essa porta, pois a chave deve ser entregue ao policial Ethan.\n");
+                    CorConsole.EscreverLinha("Você não pode abrir essa porta, pois a chave deve ser entregue ao policial Ethan.\n", ConsoleColor.Red);
 
                     continue;
                 }
                 else if (ehPortaSalaDeArmas)
                 {
-                    Console.WriteLine("Essa sala está trancada.\n");
+                    CorConsole.EscreverLinha("Essa sala está trancada.\n", ConsoleColor.Red);
 
                     continue;
                 }
@@ -245,7 +245,7 @@ public class Navegacao
                 {
                     if(portaAtual.Abrir(chave))
                     {
-                        Console.WriteLine("Você consegue abrir a porta.\n");
+                        CorConsole.EscreverLinha("Você consegue abrir a porta.\n", ConsoleColor.Green);
 
                         Console.WriteLine($"Agora, você tem acesso a {salaEscolhida.Nome}.\n");
 
@@ -263,7 +263,7 @@ public class Navegacao
 
                 if (!abriuPorta && portaAtual.ChaveNecessaria != null)
                 {
-                    Console.WriteLine($"Você não pode entrar nessa sala sem a {portaAtual.ChaveNecessaria.Nome}.\n");
+                    CorConsole.EscreverLinha($"Você não pode entrar nessa sala sem a {portaAtual.ChaveNecessaria.Nome}.\n", ConsoleColor.Red);
 
                     continue;
                 }
@@ -290,7 +290,7 @@ public class Navegacao
 
             _jogador.SalaAtual = salaEscolhida;
             
-            Console.WriteLine($"Atualmente, você está em:\n\n[ {_jogador.LocalAtual.Nome} — {_jogador.SalaAtual.Nome} ]\n");
+            CorConsole.EscreverLinha($"Atualmente, você está em:\n\n[ {_jogador.LocalAtual.Nome} — {_jogador.SalaAtual.Nome} ]\n", ConsoleColor.Cyan);
             Console.WriteLine($"— {_jogador.SalaAtual.Descricao} —\n");         
         
             break;

@@ -39,7 +39,7 @@ public class Combate
 
         if(emboscada && _jogador.EstaVivo() && _zombie.EstaVivo())
         {
-            Console.WriteLine("Você não percebeu a tempo — o zombie partiu para cima primeiro!\n");
+            CorConsole.EscreverLinha("Você não percebeu a tempo — o zombie partiu para cima primeiro!\n", ConsoleColor.Red);
 
             TurnoZombie(_zombie, _defendendo, _intencao);
         }
@@ -50,7 +50,7 @@ public class Combate
             {
                 _fase2Anunciada = true;
 
-                Console.WriteLine("O zombie solta um rugido ensurdecedor! As veias pulsam mais forte, ele está furioso!\n");
+                CorConsole.EscreverLinha("O zombie solta um rugido ensurdecedor! As veias pulsam mais forte, ele está furioso!\n", ConsoleColor.Yellow);
             }
 
             _intencao = _zombie.DecidirAcao(_random, _intencao);
@@ -59,7 +59,7 @@ public class Combate
 
             if(fugiu)
             {
-                Console.WriteLine("Você fugiu do combate!\n");
+                CorConsole.EscreverLinha("Você fugiu do combate!\n", ConsoleColor.Green);
                 return true;
             }            
 
@@ -71,16 +71,16 @@ public class Combate
                 {
                     _jogador.MarcarBossDerrotado();
                     
-                    Console.WriteLine("[ Você matou o Zombie Final! ]\n");
-                    Console.WriteLine(@"
+                    CorConsole.EscreverLinha("[ Você matou o Zombie Final! ]\n", ConsoleColor.Green);
+                    CorConsole.EscreverLinha(@"
                     .
                     .
                     .
-                    ");
+                    ", ConsoleColor.Green);
 
                     return true;                
                 }
-                Console.WriteLine("[ Você matou o zombie! ]\n");
+                CorConsole.EscreverLinha("[ Você matou o zombie! ]\n", ConsoleColor.Green);
 
                 Item? loot = _zombie.GerarLoot(_random);
 
@@ -111,10 +111,22 @@ public class Combate
 
     private void StatusGeral()
     {
-        Console.WriteLine("= = = = = = = = = = = = = = = = =\n");
-        Console.WriteLine($"[ {_zombie.Tipo} ]\n");
-        Console.WriteLine($"Jogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP");
-        Console.WriteLine($"Zombie: [{_zombie.Vida} / {_zombie.VidaMaxima}] HP");
+        ConsoleColor corHpJogador = Console.ForegroundColor;
+
+        if(_jogador.Vida <= _jogador.VidaMaxima * 0.3) corHpJogador = ConsoleColor.Red;
+        else if(_jogador.Vida <= _jogador.VidaMaxima * 0.5) corHpJogador = ConsoleColor.Yellow;
+        else corHpJogador = ConsoleColor.Green;
+
+        ConsoleColor corHpZombie = Console.ForegroundColor;
+
+        if(_zombie.Vida <= _zombie.VidaMaxima * 0.3) corHpZombie = ConsoleColor.Red;
+        else if(_zombie.Vida <= _zombie.VidaMaxima * 0.5) corHpZombie = ConsoleColor.Yellow;
+        else corHpZombie = ConsoleColor.Green;            
+
+        CorConsole.EscreverLinha("= = = = = = = = = = = = = = = = =\n", ConsoleColor.DarkGray);
+        CorConsole.EscreverLinha($"[ {_zombie.Tipo} ]\n", ConsoleColor.Yellow);
+        CorConsole.EscreverLinha($"Jogador: [{_jogador.Vida} / {_jogador.VidaMaxima}] HP", corHpJogador);
+        CorConsole.EscreverLinha($"Zombie: [{_zombie.Vida} / {_zombie.VidaMaxima}] HP", corHpZombie);
         if(_jogador.ArmaEquipada != null)
         {
             Console.WriteLine($"Arma equipada: {_jogador.ArmaEquipada.Nome}");
@@ -129,7 +141,7 @@ public class Combate
         else if (_intencao == AcaoZombie.GolpePesado) Console.WriteLine("\n[!] O zombie vai desferir um golpe esmagador no próximo turno!");
         else if (_intencao == AcaoZombie.AtaqueDuplo) Console.WriteLine("\n[!] O zombie vai atacar duas vezes seguidas neste turno!");
 
-        Console.WriteLine("\n= = = = = = = = = = = = = = = = =\n");
+        CorConsole.EscreverLinha("\n= = = = = = = = = = = = = = = = =\n", ConsoleColor.DarkGray);
         
     }
     private bool TurnoJogador()
@@ -151,7 +163,7 @@ public class Combate
                     return true;
                 }
 
-                Console.WriteLine("Você não conseguiu fugir!\n");
+                CorConsole.EscreverLinha("Você não conseguiu fugir!\n", ConsoleColor.Red);
 
                 acaoValida = true;
 
@@ -200,7 +212,7 @@ public class Combate
 
                     _zombie.TomarDano(danoCausado);
 
-                    Console.WriteLine(_jogador.ArmaEquipada.ObterDescAtaque(_random) + $", causando {danoCausado} de dano!\n");
+                    CorConsole.EscreverLinha(_jogador.ArmaEquipada.ObterDescAtaque(_random) + $", causando {danoCausado} de dano!\n", ConsoleColor.Green);
 
                     acaoValida = true;
 
@@ -214,20 +226,6 @@ public class Combate
 
                     break;
                 case OpcoesCombate.Mirar:
-                    if(_jogador.ArmaEquipada == null)
-                    {
-                        Console.WriteLine("Você está sem armas equipadas!\n");
-
-                        break;
-                    }
-
-                    if(_jogador.ArmaEquipada.Tipo == rpgTipoArma.TipoArma.Faca)
-                    {
-                        Console.WriteLine("Não é possível mirar usando uma faca!\n");
-
-                        break;
-                    }
-
                     if (_mirando)
                     {
                         Console.WriteLine("Você já está mirando!\n");
@@ -237,7 +235,7 @@ public class Combate
 
                     _mirando = true;
 
-                    Console.WriteLine("Você respira fundo e mira com calma. Seu próximo ataque não vai falhar.\n");
+                    CorConsole.EscreverLinha("Você respira fundo e mira com calma. Seu próximo ataque não vai falhar.\n", ConsoleColor.Cyan);
 
                     acaoValida = true;
 
@@ -290,8 +288,8 @@ public class Combate
 
         if (jogadordefendendo)
         {
-            if(ataques == 1) Console.WriteLine("Você consegue defender parte do golpe!\n");
-            else Console.WriteLine("Você consegue defender apenas um dos golpes!\n");
+            if(ataques == 1) CorConsole.EscreverLinha("Você consegue defender parte do golpe!\n", ConsoleColor.Yellow);
+            else CorConsole.EscreverLinha("Você consegue defender apenas um dos golpes!\n", ConsoleColor.Yellow);
         }
 
         for(int i = 0; i < ataques && _jogador.EstaVivo(); i++)
@@ -302,7 +300,7 @@ public class Combate
             {
                 danoTomado *= 2;
 
-                Console.WriteLine("O golpe esmagador do zombie acerta em cheio!\n");
+                CorConsole.EscreverLinha("O golpe esmagador do zombie acerta em cheio!\n", ConsoleColor.Yellow);
             }
 
             if(i == golpeDefendido)
@@ -311,8 +309,8 @@ public class Combate
             }
 
             _jogador.TomarDano(danoTomado);
-
-            Console.WriteLine(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!\n");
+            
+            CorConsole.EscreverLinha(zombie.ObterDescAtaque(_random) + $", causando {danoTomado} de dano!\n", ConsoleColor.Red);
         }
     }
     

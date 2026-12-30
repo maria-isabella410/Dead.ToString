@@ -30,7 +30,7 @@ public class GerenciadorMissoes
 
             if(inventarioCheio && !possuiItemNecessario)
             {
-                Console.WriteLine("\nSeu inventário está cheio! Libere espaço para receber sua recompensa.");
+                CorConsole.EscreverLinha("\nSeu inventário está cheio! Libere espaço para receber sua recompensa.", ConsoleColor.Red);
 
                 return false;
             }
@@ -56,18 +56,18 @@ public class GerenciadorMissoes
             }
             else
             {
-                Console.WriteLine($"\nMissão concluída! O item de recompensa [{missao.Recompensa.Nome}] foi adicionado ao seu inventário.\n");
+                CorConsole.EscreverLinha($"\nMissão concluída! O item de recompensa [{missao.Recompensa.Nome}] foi adicionado ao seu inventário.\n", ConsoleColor.Green);
             }
         }
         else if(missao.Recompensa == null && missao.Id == IdMissao.MissaoEnfermeira)
         {
-            Console.WriteLine("\nMissão concluída! A Enfermeira Grace irá tratar seus ferimentos.");
+            CorConsole.EscreverLinha("\nMissão concluída! A Enfermeira Grace irá tratar seus ferimentos.", ConsoleColor.Green);
 
             _jogador.MaximizarVida();
 
-            Console.WriteLine("\nApós uma sessão de cuidados, você se sente muito melhor.");
+            CorConsole.EscreverLinha("\nApós uma sessão de cuidados, você se sente muito melhor.", ConsoleColor.Green);
             
-            Console.WriteLine($"\nHP: [{_jogador.Vida} / {_jogador.VidaMaxima}]");
+            CorConsole.EscreverLinha($"\nHP: [{_jogador.Vida} / {_jogador.VidaMaxima}]", ConsoleColor.Green);
         }
     }
     public bool EhPossivelFazerAntidoto(Missao missao)

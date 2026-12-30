@@ -42,8 +42,8 @@ public class MenuPrincipal
     }
     public void AbrirMapa()
     {
-        if (!_jogador.ContemMapa) Console.WriteLine("Você não tem o mapa da cidade!\n");
-        else _mapa.MostrarMapa();
+        if (!_jogador.ContemMapa) CorConsole.EscreverLinha("Você não tem o mapa da cidade!\n", ConsoleColor.Red);
+        else _mapa.MostrarMapa(_jogador);
 
     }
 }

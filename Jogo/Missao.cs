@@ -48,11 +48,11 @@ public class Missao
     {
         if(jogador.MissaoAtual != null)
         {
-            Console.WriteLine("\n\n- - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
-            Console.WriteLine("[ Você aceitou uma missão! ]\n");
-            Console.WriteLine($"Missão: {jogador.MissaoAtual.NomeDaMissao}\n");
-            Console.Write($"Objetivo: {jogador.MissaoAtual.Descricao}\n\n");
-            Console.WriteLine("- - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n");
+            CorConsole.EscreverLinha("\n\n- - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n", ConsoleColor.DarkGray);
+            CorConsole.EscreverLinha("[ Você aceitou uma missão! ]\n", ConsoleColor.Cyan);
+            CorConsole.EscreverLinha($"Missão: {jogador.MissaoAtual.NomeDaMissao}\n", ConsoleColor.Yellow);
+            Console.WriteLine($"Objetivo: {jogador.MissaoAtual.Descricao}");
+            CorConsole.EscreverLinha("- - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n", ConsoleColor.DarkGray);
         }
         
     }
