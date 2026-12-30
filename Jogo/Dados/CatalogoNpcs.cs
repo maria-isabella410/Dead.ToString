@@ -51,7 +51,7 @@ public static class CatalogoNpcs
 
         if(d is not null)
         {
-           var dialogo = new Dialogo(d.Saudacao, d.Cumprimento, d.Introducao, d.Historia, d.HistoriaContinuacao, d.Missao, d.DespedidaMissaoAceitada, d.DespedidaMissaoRecusada, d.AgradecimentoMissao, d.MissaoConcluida); 
+           var dialogo = new Dialogo(d.Saudacao, d.Cumprimento, d.Introducao, d.Historia, d.Historia_Continuacao, d.Missao, d.Despedida_Missao_Aceitada, d.Despedida_Missao_Recusada, d.Agradecimento_Missao, d.Missao_Concluida); 
 
            return new Npc(npc.Nome, npc.Vida, npc.Vida, 0, npc.Defesa, 0, npc.Descricao_Fisica, missao, dialogo);
         }
