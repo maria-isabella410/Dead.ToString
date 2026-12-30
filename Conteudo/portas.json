@@ -1,0 +1,32 @@
+[
+    {
+        "id": "porta_sala_de_armas",
+        "sala_pertencente": "sala_de_armas",
+        "chave_necessaria": "chave_sala_de_armas"
+    },
+    {
+        "id": "porta_sala_de_aula",
+        "sala_pertencente": "sala_de_aula",
+        "chave_necessaria": "chave_sala_de_aula"
+    },
+    {
+        "id": "porta_sala_de_arquivos",
+        "sala_pertencente": "sala_de_arquivos",
+        "chave_necessaria": "chave_sala_de_arquivos"
+    },
+    {
+        "id": "porta_estoque_do_hospital",
+        "sala_pertencente": "estoque_do_hospital",
+        "chave_necessaria": "chave_estoque_hospital"
+    },
+    {
+        "id": "porta_area_de_experimentos",
+        "sala_pertencente": "sala_de_experimentos_laboratorio",
+        "chave_necessaria": "chave_area_experimentos_laboratorio"
+    },
+    {
+        "id": "porta_casa_abandonada",
+        "local_pertencente": "casa_abandonada",
+        "item_necessario": "pe_de_cabra"
+    }                    
+]

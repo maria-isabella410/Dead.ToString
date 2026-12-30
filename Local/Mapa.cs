@@ -1,18 +1,17 @@
 using rpgLocal;
-using rpgNpcsDoJogo;
-using rpgItensDoJogo;
-using rpgZombiesDoJogo;
 using rpgJogador;
-using rpgSalasDoJogo;
-using rpgPortasDoJogo;
 using rpgItem;
 using rpgSala;
+using rpgConteudo;
+using System.Runtime.CompilerServices;
 
 namespace rpgMapa;
 
 public class Mapa
 {
-    public List<Local> Locais {get; set;}
+    public List<Local> Locais {get; private set;}
+    public Dictionary<string, Local> LocaisPorId {get; private set;} = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, Sala> SalasPorId {get; private set;} = new(StringComparer.OrdinalIgnoreCase);    
     public Local ruaPrincipal {get; private set;} = null!;
     public Local mercado {get; private set;} = null!;
     public Local igreja {get; private set;} = null!;
@@ -24,150 +23,36 @@ public class Mapa
     public Local floresta {get; private set;} = null!;
     public Local biblioteca {get; private set;} = null!;
     public Local laboratorio {get; private set;} = null!;
-    private SalasDoJogo salasDoJogo = null!;
-    private Random random {get; set;}
+    private readonly Random random;
 
     public Mapa(Random random)
     {
-        Locais = new List<Local>();
         this.random = random;
 
-        CriaLocais();
-        ConectarLocais();
-        AdicionarItens();
-        AdicionarNpcs();
-        AdicionarZombies();
+        var (locaisDict, salasDict) = CatalogoMapa.CarregarMapa(random);
 
-        salasDoJogo = new SalasDoJogo(this, random);
+        LocaisPorId = locaisDict;
+        SalasPorId = salasDict;
+        Locais = locaisDict.Values.ToList();
+
+        ruaPrincipal = ObterLocalObrigatorio(locaisDict, "rua_principal");
+        mercado = ObterLocalObrigatorio(locaisDict, "mercado");
+        igreja = ObterLocalObrigatorio(locaisDict, "igreja");
+        casaAbandonada = ObterLocalObrigatorio(locaisDict, "casa_abandonada");
+        hospital = ObterLocalObrigatorio(locaisDict, "hospital");
+        delegacia = ObterLocalObrigatorio(locaisDict, "delegacia");
+        postoDeGasolina = ObterLocalObrigatorio(locaisDict, "posto_de_gasolina");
+        escola = ObterLocalObrigatorio(locaisDict, "escola");
+        floresta = ObterLocalObrigatorio(locaisDict, "floresta");
+        biblioteca = ObterLocalObrigatorio(locaisDict, "biblioteca");
+        laboratorio = ObterLocalObrigatorio(locaisDict, "laboratorio");            
     }
-    private bool Chance(int porcentagem)
+
+    private static Local ObterLocalObrigatorio(Dictionary<string, Local> locais, string id)
     {
-        return random.Next(100) < porcentagem;
-    }
+        if(!locais.TryGetValue(id, out var local)) throw new InvalidOperationException($"Local obrigatório '{id}' não encontrado em mapa.json.");
 
-    private void CriaLocais()
-    {
-     //locais
-        ruaPrincipal = new Local("Rua principal", "A rua que conecta os principais pontos da cidade", null);
-        mercado = new Local("Mercado", "Um mercado todo bagunçado, aparentemente foi para onde muitas pessoas vieram no início do surto. Talvez você encontre coisas úteis aqui", null);
-        igreja = new Local("Igreja", "Uma igreja local, mas está toda ensanguentada e com as janelas quebradas. Deve ter sido um abrigo no início do surto", null);
-        casaAbandonada = new Local("Casa Abandonada", "Uma casa velha e quebrada, mas nas situações atuais, pode ser um bom abrigo. Ou não", null);
-        hospital = new Local("Hospital", "Um grande hospital que ajudou muitos feridos no início do surto e suportou por muito tempo. Mas até mesmo as coisas boas têm seu fim", null);
-        delegacia = new Local("Delegacia", "A delegacia municipal, parece relativamente segura, com as janelas blindadas e ainda intactas. Talvez você encontre armas e munição", null);
-        postoDeGasolina = new Local("Posto de Gasolina", "Um posto de gasolina pequeno com uma lojinha de conveniencia. Tome cuidado por onde esbarra, pois há muitos carros abandonados e os alarmes podem soar", null);
-        escola = new Local("Escola", "Uma escola estadual, sempre vivida com crianças. Mas hoje, os portões estão abertos e há diversos corpos no pátio. Talvez você encontre algum sobrevivente", null);
-        floresta = new Local("Floresta", "Uma grande floresta na extremidade da cidade. É uma boa rota de fuga, mas saiba onde você está, pois é fácil se perder", null);
-        biblioteca = new Local("Biblioteca", "A biblioteca central da cidade, com diversas enciclopédias. Talvez você descubra algo interessante nos livros", null);
-        laboratorio = new Local("Laboratório", "O laboratório federal, onde os principais estudos eram feitos. O que ele guarda pode mudar tudo", null);
-
-        Locais.Add(ruaPrincipal);
-        Locais.Add(mercado);
-        Locais.Add(igreja);
-        Locais.Add(floresta);
-        Locais.Add(casaAbandonada);
-        Locais.Add(hospital);
-        Locais.Add(delegacia);
-        Locais.Add(postoDeGasolina);   
-        Locais.Add(escola);
-        Locais.Add(biblioteca);
-        Locais.Add(laboratorio);
-
-        casaAbandonada.AdicionarPortaTrancada(PortasDoJogo.CriaPortaCasaAbandonada(casaAbandonada));
-    }
-    private void ConectarLocais()
-    {
-        //futuramente adicionar parametros no metodo para ser mais otimizado, mas no momento vai ficar assim especialmente para melhor visualização da logica do mapa :)
-
-        //floresta
-        floresta.Sul = igreja;
-
-        //igreja
-        igreja.Norte = floresta;
-        igreja.Sul = ruaPrincipal;
-
-        //rua principal
-        ruaPrincipal.Norte = igreja;
-        ruaPrincipal.Sul = delegacia;
-        ruaPrincipal.Leste = escola;
-        ruaPrincipal.Oeste = mercado;
-
-        //mercado
-        mercado.Leste = ruaPrincipal;
-        mercado.Sul = casaAbandonada;
-
-        //delegacia
-        delegacia.Norte = ruaPrincipal;
-        delegacia.Sul = postoDeGasolina;
-
-        //escola
-        escola.Oeste = ruaPrincipal;
-        escola.Sul = biblioteca;
-
-        //casa abandonada
-        casaAbandonada.Norte = mercado;
-        casaAbandonada.Leste = hospital;
-        
-        //posto de gasolina
-        postoDeGasolina.Norte = delegacia;
-        postoDeGasolina.Sul = hospital;
-
-        //biblioteca
-        biblioteca.Norte = escola;
-        biblioteca.Oeste = hospital;
-
-        //hospital
-        hospital.Norte = postoDeGasolina;
-        hospital.Sul = laboratorio;
-        hospital.Leste = biblioteca;
-        hospital.Oeste = casaAbandonada;
-
-        //laboratorio
-        laboratorio.Norte = hospital;
-    }
-    private void AdicionarItens()
-    {
-        //floresta
-        floresta.AdicionarItem(ItensDoJogo.CriaMunicaoPistola());
-
-        if (Chance(35))
-        {
-            floresta.AdicionarItem(ItensDoJogo.CriaAgua());
-        }
-        if (Chance(25))
-        {
-            floresta.AdicionarItem(ItensDoJogo.CriaBandagem());
-        }
-        
-        //rua principal
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaAgua());
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaBandagem());
-        ruaPrincipal.AdicionarItem(ItensDoJogo.CriaFaca());
-
-        if (Chance(50))
-        {
-            ruaPrincipal.AdicionarItem(ItensDoJogo.CriaComidaEnlatada());
-        }
-        if (Chance(30))
-        {
-            ruaPrincipal.AdicionarItem(ItensDoJogo.CriaMunicaoPistola());
-        }
-    }
-    private void AdicionarNpcs()
-    {
-        floresta.AdicionarNpc(NpcsDoJogo.CriaCachorro());        
-    }
-    private void AdicionarZombies()
-    {
-        //rua principal
-        ruaPrincipal.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
-
-        //floresta
-        floresta.AdicionarZombie(ZombiesDoJogo.CriaZombieComumFraco());
-
-        if(Chance(20))
-        {
-            floresta.AdicionarZombie(ZombiesDoJogo.CriaZombieJumper());
-        }        
+        return local;
     }
     public void MostrarMapa()
     {
@@ -196,12 +81,10 @@ public class Mapa
     }
     public void MostrarLocalAtual(Jogador jogador)
     {
+        if (jogador.LocalAtual == null) return;
+
         Console.WriteLine($"\nAtualmente, você está em:\n\n[ {jogador.LocalAtual.Nome} ]\n");
         Console.WriteLine($"— {jogador.LocalAtual.Descricao} —\n");
-    }
-    public void LiberarDiarioCientista()
-    {
-        salasDoJogo?.LiberarDiarioMissaoCientista();
     }
     public void AdicionarLootNoLocal(Item item, Local local)
     {
@@ -209,6 +92,27 @@ public class Mapa
     }
     public void AdicionarLootNaSala(Item item, Sala sala)
     {
-        sala.AdicionarItens(item);
+        sala.AdicionarItem(item);
+    }
+    private bool diarioCientistaLiberado = false;
+
+    public void LiberarDiarioCientista()
+    {
+        if (diarioCientistaLiberado) return;
+
+        Sala? salaArquivos = null;
+
+        SalasPorId.TryGetValue("sala_de_arquivos", out salaArquivos);
+
+        //fallback
+        salaArquivos ??= biblioteca.Salas.FirstOrDefault(sala => sala.Nome.Equals("Sala de Arquivos", StringComparison.OrdinalIgnoreCase));
+
+        if (salaArquivos == null) return;
+
+        Item diario = CatalogoItensEspeciais.Criar("diario");
+
+        salaArquivos.AdicionarItem(diario);
+
+        diarioCientistaLiberado = true;
     }
 }

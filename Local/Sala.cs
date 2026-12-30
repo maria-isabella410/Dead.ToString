@@ -27,7 +27,7 @@ public class Sala
         Npcs = new List<Npc>();
         Zombies = new List<Zombie>();
     }
-    public void AdicionarItens(Item item)
+    public void AdicionarItem(Item item)
     {
         Itens.Add(item);
     }

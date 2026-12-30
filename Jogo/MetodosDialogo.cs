@@ -2,9 +2,9 @@ using rpgJogador;
 using rpgNpc;
 using rpgMissao;
 using rpgValidacaoInput;
-using rpgNpcsDoJogo;
 using rpgGerenciadorMissoes;
 using rpgMapa;
+using rpgConteudo;
 
 namespace rpgMetodosDialogo;
 
@@ -14,7 +14,7 @@ public class MetodosDialogo
     private readonly Npc npc;
     private readonly ValidacaoInput _validacaoInput = new ValidacaoInput();
     private GerenciadorMissoes gerenciadorMissoes;
-    private readonly Mapa? _mapa = null;
+    private readonly Mapa _mapa;
 
     public MetodosDialogo(Jogador jogador, Npc npc, Mapa mapa)
     {
@@ -43,6 +43,8 @@ public class MetodosDialogo
     }
     public void DialogoComNpc()
     {
+        if (npc.Dialogo is null) return;
+
         if (npc.MissaoJaFoiConcluida && npc.Dialogo.MissaoConcluida != null)
         {
             Console.WriteLine($"{npc.Nome}: ");
@@ -55,7 +57,7 @@ public class MetodosDialogo
             return;
         }
 
-        bool ehCrianca = npc.Nome == NpcsDoJogo.CriaCrianca().Nome;
+        bool ehCrianca = string.Equals(npc.Nome, CatalogoNpcs.ObterDados("crianca").Nome, StringComparison.OrdinalIgnoreCase);
 
         Console.WriteLine(npc.DisseQuemEra ? npc.Nome : "Pessoa desconhecida: ");
         Console.Write(npc.DisseQuemEra ? "— Ah, é você de novo!" : $"— {npc.Dialogo.Saudacao}");
@@ -194,7 +196,7 @@ public class MetodosDialogo
                         {
                             Console.WriteLine($"\n{npc.Nome}:\n— {npc.Dialogo.AgradecimentoMissao.Replace("{nome}", _jogador.Nome)}");
                         }
-                        if (npc.Missao?.Id == IdMissao.Policial)
+                        if (npc.Missao?.Id == IdMissao.MissaoPolicial)
                         {
                             var salaArmas = _jogador.LocalAtual.Salas.FirstOrDefault(sala => sala.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase));
 
@@ -241,6 +243,8 @@ public class MetodosDialogo
 
     public bool QuemEvoce(bool ehCrianca)
     {
+        if (npc.Dialogo is null) return false;
+
         Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine(ehCrianca ? "— Calma! Quem é você?" : "— Quem é você?");
 
@@ -270,6 +274,8 @@ public class MetodosDialogo
     }
     public void OqueAconteceu(bool JaPerguntado)
     {
+        if (npc.Dialogo is null) return;
+
         if(npc.Dialogo.Historia == null) return;
 
         Console.WriteLine($"{_jogador.Nome}:");
@@ -297,6 +303,8 @@ public class MetodosDialogo
       
     public bool PrecisaDeAjuda(bool JaPerguntado, bool ehCrianca)
     {
+        if (npc.Dialogo is null) return false;
+
         if(npc.Dialogo.Missao == null) return false;
 
         Console.WriteLine($"{_jogador.Nome}:");
@@ -312,16 +320,8 @@ public class MetodosDialogo
         switch (_validacaoInput.OpcaoValidada(2))
         {
             case 1:
-                if (AceitarMissao(ehCrianca))
-                {
-                    return true;
-                }
-                else
-                {
-
-
-                    return false;
-                }
+                if (AceitarMissao(ehCrianca)) return true;                
+                else return false;
             case 2:
                 return RecusarMissao();
             default:
@@ -331,6 +331,8 @@ public class MetodosDialogo
 
     public bool AceitarMissao(bool ehCrianca)
     {   
+        if (npc.Dialogo is null) return false;
+
         if(!ehCrianca && npc.Missao == null) return false; 
                 
         if(!ehCrianca && _jogador.MissaoAtual != null)
@@ -363,9 +365,9 @@ public class MetodosDialogo
 
             Missao.MissaoAceita(_jogador);
 
-            if (npc.Missao.Id == IdMissao.Cientista)
+            if (npc.Missao.Id == IdMissao.MissaoCientista)
             {
-                _mapa?.LiberarDiarioCientista();
+                _mapa.LiberarDiarioCientista();
             }  
         }
 
@@ -378,6 +380,8 @@ public class MetodosDialogo
     }
     public bool RecusarMissao()
     {
+        if (npc.Dialogo is null) return false;
+
         Console.WriteLine($"{_jogador.Nome}:");
         Console.WriteLine("— Desculpa, não posso ajudar.");
 

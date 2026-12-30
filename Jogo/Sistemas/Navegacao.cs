@@ -148,7 +148,7 @@ public class Navegacao
                     destino.MarcarPortaAberta();
                     abriu = true;
 
-                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}.");
+                    Console.WriteLine($"Com o {item.Nome}, você conseguiu abrir a porta! Agora você tem acesso a {destino.Nome}. Porém, no processo a ferramenta quebrou.");
 
                     _jogador.Inventario.DescartarItem(item);
 
@@ -224,7 +224,7 @@ public class Navegacao
 
                 bool ehPortaSalaDeArmas = salaEscolhida.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase) || (portaAtual.SalaPertencente?.Nome.Equals("Sala de armas", StringComparison.OrdinalIgnoreCase) ?? false);
 
-                if (ehPortaSalaDeArmas && _jogador.MissaoAtual?.Id == rpgMissao.IdMissao.Policial)
+                if (ehPortaSalaDeArmas && _jogador.MissaoAtual?.Id == rpgMissao.IdMissao.MissaoPolicial)
                 {
                     Console.WriteLine("Você não pode abrir essa porta, pois a chave deve ser entregue ao policial Ethan.\n");
 

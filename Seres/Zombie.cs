@@ -1,6 +1,6 @@
 using rpgAcaoZombie;
+using rpgConteudo;
 using rpgItem;
-using rpgItensDoJogo;
 using rpgSerVivo;
 using rpgTipoZombie;
 
@@ -25,10 +25,10 @@ public class Zombie : SerVivo
 
         return ClasseZombie switch
         {
-            TipoZombie.ComumFraco => rolagem < 30 ? ItensDoJogo.CriaAgua() : null,
-            TipoZombie.ComumForte => rolagem < 45 ? ItensDoJogo.CriaBandagem() : null,
-            TipoZombie.Jumper => rolagem < 50 ? ItensDoJogo.CriaMunicaoPistola() : null,
-            TipoZombie.Tank => rolagem < 65 ? ItensDoJogo.CriaMunicaoShotgun() : null,
+            TipoZombie.ComumFraco => rolagem < 30 ? CatalogoConsumiveis.Criar("agua") : null,
+            TipoZombie.ComumForte => rolagem < 45 ? CatalogoConsumiveis.Criar("bandagem") : null,
+            TipoZombie.Jumper => rolagem < 50 ? CatalogoMunicoes.Criar("municao_pistola") : null,
+            TipoZombie.Tank => rolagem < 65 ? CatalogoMunicoes.Criar("municao_shotgun") : null,
             _ => null
         };
     }

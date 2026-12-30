@@ -8,9 +8,9 @@ using rpgMetodosDialogo;
 using rpgNavegacao;
 using rpgValidacaoInput;
 using rpgTipoItem;
-using rpgNpcsDoJogo;
 using rpgMapa;
 using rpgTipoZombie;
+using rpgConteudo;
 
 namespace rpgExploracao;
 
@@ -245,7 +245,7 @@ public class Exploracao
         var npcNoLocal = npcsLocal[0];
         var metodosDialogo = new MetodosDialogo(_jogador, npcNoLocal, _mapa);
 
-        bool ehCachorro = npcsLocal[0].Nome == NpcsDoJogo.CriaCachorro().Nome;
+        bool ehCachorro = string.Equals(npcNoLocal.Nome, CatalogoNpcs.ObterDados("cachorro").Nome, StringComparison.OrdinalIgnoreCase);
 
         Console.WriteLine(npcNoLocal.DescricaoFisica);
 
